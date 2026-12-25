@@ -12,7 +12,7 @@ Acceptance / Tests / Agent notes.
 
 ## Spec Order
 
-1. `001-el-planner.md` — what Sami is and contains. **Draft, not approved.**
+1. `001-el-planner.md` — what Sami is and contains.
 
 ## Where Detail Lives (topic → spec)
 

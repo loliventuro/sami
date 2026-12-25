@@ -1,7 +1,9 @@
 # 001 — The planner
 
-**Status: draft.** Nothing here is built until the owner approves it and its plan.
-*Asked* is what the owner requested; *Open* has no answer yet.
+**Status:** the owner said to start on 2026-12-25 and accepted reminders by
+option B. The plan is in `docs/superpowers/plans/001-primera-version.md`.
+*Asked* is what the owner requested. *Assumed* was chosen by the agent so as not
+to stall, is cheap to change, and the owner has not decided it.
 
 ## Objective
 
@@ -10,46 +12,57 @@ Safari, with a pretty, personal design.
 
 ## What enters
 
-*Asked.*
+*Asked:* the sections and their subjects. *Assumed:* the detail of each.
 
-- **Hoy** — priorities, meetings, hours logged.
-- **Semana** — the week.
+- **Hoy** — the day's line with its meetings; three priorities; hours logged
+  against a daily goal, each one markable as already passed to the work system;
+  the reminders that are due or near; the morning and end-of-day routines.
+  Priorities left undone the day before can be brought over with a button.
+- **Semana** — Monday to Sunday, one focus for the week, hours by area.
 - **Áreas** — four: main job, side work and development, own projects, personal.
-  Their real names are typed in the app, never written in the code.
-- **Rutinas** — morning, meeting, end of day.
-- **Notas** — meeting notes.
-- **Avisos** — birthdays, the dogs' vaccines, exercise.
+  Each has its tasks. Neutral names in the code; the real ones are typed in the
+  app.
+- **Rutinas** — morning, meeting, end of day. Steps are editable.
+- **Notas** — tied to a meeting or loose. A next step can become a task.
+- **Avisos** — birthdays, the dogs' vaccines, exercise, others. Once, yearly or on
+  chosen weekdays, with days of advance notice.
+- **Ajustes** — name, one of five covers, area names, daily goal, backups.
 
 ## What does not
 
-*Open.*
+*Assumed.* Reading the iPad or Google calendar, syncing between devices, accounts,
+notifications of the app's own, attachments, handwriting.
 
 ## Data
 
-*Asked:* what is loaded is kept. *Open:* whether it lives only on the iPad (then
-deleting the app deletes it, so a backup is required) or also elsewhere.
+*Assumed:* everything lives only on the iPad, in the app's own storage. Deleting
+the app deletes it, so a backup file can be exported and restored, and *Hoy*
+says so when two weeks pass without one. If what is stored cannot be read it is
+set aside, never overwritten.
 
 ## Flows
 
-*Open.* One question at a time with the owner. The next one: how do reminders
-arrive?
+**Reminders** — accepted by the owner: they show in *Hoy*, and a button hands one
+to the iPad Calendar as an event with its alarm, which rings with the planner
+closed. The app cannot see the Calendar: if the reminder changes afterwards it
+says it must be handed over again. A 29 February falls on the 28th in other years.
 
-- **A.** Seen on opening the planner.
-- **B.** Also passed with a button to the iPad Calendar, which rings with the
-  planner closed. **Recommended.**
-- **C.** The planner's own notifications, which need a server holding their dates
-  and texts.
+**Deleting** — acts at once and offers *Deshacer*; no confirmation dialogs.
+
+**Updating** — a new version is announced and enters when the owner accepts.
 
 ## Acceptance
 
-*Open*, on top of `AGENTS.md` › *Quality Bar*.
+`AGENTS.md` › *Quality Bar*, plus: a yearly and a weekly reminder reach the iPad's
+Calendar and their alarm rings. That last one can only be proven on the iPad.
 
 ## Tests
 
-*Open.* Written with the plan.
+`pruebas/*.test.js` for dates, derived numbers, calendar events, stored data and
+backups. `pruebas/pantalla.mjs` drives the app at iPad size in both orientations
+and offline.
 
 ## Agent notes
 
-- An earlier sketch was built in a session whose files were not kept. It is not
-  in this repository and nothing here depends on it.
+- An earlier sketch was built in a session whose files were not kept.
 - The owner mentioned screenshots as a design reference; they have not arrived.

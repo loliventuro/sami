@@ -55,8 +55,8 @@ Sami is a personal planner for one person, its owner: a web app installed on an
 iPad Air 11" M3 from Safari (*Add to Home Screen*), in Spanish, with a look of
 its own. It is private use, not a product for sale.
 
-**What it contains is decided in `specs/001`**, which is a draft until the owner
-approves it. **Status:** nothing is built in this repository yet.
+**What it contains is decided in `specs/001`.** Its stages are in
+`docs/superpowers/plans/001-primera-version.md`.
 
 ## Collaboration Style
 
@@ -89,17 +89,32 @@ built.
 **Settled by the request:** a web app, installable on iPadOS from Safari, that
 keeps its data and is published for free.
 
-**Open, to be decided with the plan:** the libraries, where it is published
-(proposed: Cloudflare, which allows a private repository), and how reminders
-work (`specs/001`).
+**No libraries and no build step.** HTML, CSS and JavaScript modules: what is in
+`app/` is what runs. Tests use Node's own runner; screens are driven with
+Playwright. The reasons and the hosting are in plan 001.
 
 > This is one of the three places in this method where a technology may be named.
 > The other two are the tool settings file and the verification skill.
 
 ## Application Architecture
 
-*Open: there is no code yet. Written with the first plan: the main modules, what
-each owns, and which boundaries must not be crossed.*
+```
+app/js/datos.js       what is stored: its shape, reading, saving, backups
+app/js/fechas.js      dates and durations
+app/js/reglas.js      everything counted or derived; draws and saves nothing
+app/js/calendario.js  the event handed to the iPad Calendar
+app/js/html.js        templates that escape whatever is typed
+app/js/vistas/        one file per section; each only turns data into HTML
+app/js/fichas.js      the forms that open over the page
+app/js/app.js         the only place that changes data, and always through `cambiar`
+app/sw.js             keeps the app for offline; its list is written by a script
+```
+
+- **Only `app.js` touches the browser's storage, and only through `datos.js`.**
+- **Nothing leaves the device.** The policy in `app/index.html` blocks requests to
+  anywhere else; loosening it is a decision of the owner's.
+- **After changing anything in `app/`, run `npm run version`**, or the iPad keeps
+  opening the old copy. A test goes red if it was forgotten.
 
 ## Rules That Cost Us
 
