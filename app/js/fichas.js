@@ -1,0 +1,57 @@
+// Los formularios que se abren sobre la hoja.
+import { html } from './html.js';
+import { DIAS, duracion } from './fechas.js';
+import { NOMBRES } from './vistas/avisos.js';
+
+const CUARTOS = [15, 30, 45, 60, 75, 90, 105, 120, 150, 180, 210, 240, 300, 360, 420, 480, 540, 600];
+const opciones = (pares, valor) => pares.map(([v, t]) => html`<option value="${v}" ${String(v) === String(valor) && html`selected`}>${t}</option>`);
+const minutos = (valor) => opciones([...new Set([...CUARTOS, valor])].sort((a, b) => a - b).map((m) => [m, duracion(m)]), valor);
+const areas = (datos, valor) => html`<fieldset class="chips"><legend>Área</legend>${datos.areas.map((a) => html`<label class="${a.id}"><input type="radio" name="area" value="${a.id}" ${a.id === valor && html`checked`}><span>${a.nombre}</span></label>`)}</fieldset>`;
+
+const marco = (titulo, form, d, cuerpo, { boton = 'Guardar', borrar, extra } = {}) => html`<form data-form="${form}" data-id="${d.id ?? ''}" data-paso="${d.paso ?? ''}">
+  <h2>${titulo}</h2>${cuerpo}<p class="error" role="alert" hidden></p>
+  <div class="botones"><button class="lleno">${boton}</button>${extra}<button type="button" class="suave" data-accion="cerrarFicha">Cancelar</button>
+  ${borrar && html`<button type="button" class="borrar" data-accion="${borrar}" data-id="${d.id}">Borrar</button>`}</div></form>`;
+
+export const fichas = {
+  reunion(datos, ui, d) {
+    const r = datos.reuniones.find((x) => x.id === d.id) ?? { titulo: '', fecha: ui.fecha, hora: d.hora ?? '10:00', dur: 30, area: 'a1' };
+    const nota = r.id && datos.notas.some((n) => n.reunion === r.id);
+    return marco(r.id ? 'Reunión' : 'Agregar reunión', 'reunion', d, html`
+      <label class="campo">Con quién o sobre qué<input name="titulo" value="${r.titulo}" autocomplete="off"></label>
+      <div class="juntos"><label class="campo">Día<input type="date" name="fecha" value="${r.fecha}"></label>
+      <label class="campo">Hora<input type="time" name="hora" value="${r.hora}"></label>
+      <label class="campo">Dura<select name="dur">${minutos(r.dur)}</select></label></div>${areas(datos, r.area)}`,
+    { borrar: r.id && 'borrarReunion', extra: r.id && html`<button type="button" class="suave" data-accion="notaDeReunion" data-id="${r.id}">${nota ? 'Ver notas' : 'Tomar notas'}</button>` });
+  },
+  horas(datos, ui, d) {
+    const h = datos.horas.find((x) => x.id === d.id) ?? { min: 60, area: 'a1', detalle: '', fecha: ui.fecha };
+    return marco(h.id ? 'Horas' : 'Cargar horas', 'horas', d, html`
+      <div class="juntos"><label class="campo">Cuánto<select name="min">${minutos(h.min)}</select></label>
+      <label class="campo">Día<input type="date" name="fecha" value="${h.fecha}"></label></div>${areas(datos, h.area)}
+      <label class="campo">En qué (si querés)<input name="detalle" value="${h.detalle}" autocomplete="off"></label>`, { borrar: h.id && 'borrarHoras' });
+  },
+  tarea(datos, ui, d) {
+    const t = datos.tareas.find((x) => x.id === d.id);
+    return marco('Tarea', 'tarea', d, html`<label class="campo">Qué hay que hacer<input name="texto" value="${t.texto}" autocomplete="off"></label>${areas(datos, t.area)}`, { borrar: 'borrarTarea' });
+  },
+  pasoATarea(datos, ui, d) {
+    const n = datos.notas.find((x) => x.id === d.id), r = datos.reuniones.find((x) => x.id === n.reunion);
+    return marco('Pasar a tareas', 'pasoATarea', d, html`<p class="explica">${n.pasos.find((p) => p.id === d.paso).texto}</p>${areas(datos, r?.area ?? 'a1')}`, { boton: 'Pasar a tareas' });
+  },
+  aviso(datos, ui, d) {
+    const tipo = d.tipo ?? 'cumple';
+    const a = datos.avisos.find((x) => x.id === d.id)
+      ?? { titulo: '', tipo, fecha: ui.hoy, hora: '09:00', repite: { cumple: 'anual', vacuna: 'anual', ejercicio: 'semanal', otro: 'no' }[tipo], dias: [0, 2, 4], antes: { cumple: 7, vacuna: 7 }[tipo] ?? 0 };
+    return marco(a.id ? 'Aviso' : 'Agregar aviso', 'aviso', d, html`
+      <div class="juntos"><label class="campo">Tipo<select name="tipo">${opciones(Object.entries(NOMBRES), a.tipo)}</select></label>
+      <label class="campo">Se repite<select name="repite">${opciones([['no', 'Una sola vez'], ['anual', 'Todos los años'], ['semanal', 'Todas las semanas']], a.repite)}</select></label></div>
+      <label class="campo">Qué es<input name="titulo" value="${a.titulo}" autocomplete="off"></label>
+      <fieldset class="chips semanal"><legend>Qué días</legend>${DIAS.map((n, i) => html`<label><input type="checkbox" name="dias" value="${i}" ${a.dias.includes(i) && html`checked`}><span>${n.slice(0, 3)}</span></label>`)}</fieldset>
+      <div class="juntos"><label class="campo no-semanal">Fecha<input type="date" name="fecha" value="${a.fecha}"></label>
+      <label class="campo">Hora<input type="time" name="hora" value="${a.hora}"></label>
+      <label class="campo no-semanal">Avisar antes<select name="antes">${opciones([...new Set([0, 1, 2, 3, 7, 14, 30, a.antes])].sort((x, y) => x - y).map((n) => [n, n === 0 ? 'Solo ese día' : n === 1 ? '1 día antes' : `${n} días antes`]), a.antes)}</select></label></div>`,
+    { borrar: a.id && 'borrarAviso' });
+  },
+  copia: (datos, ui, d) => marco('Recuperar esta copia', 'copia', {}, html`<p class="explica">${d.resumen}</p><p class="explica">Va a reemplazar todo lo que hay ahora en Sami.</p>`, { boton: 'Reemplazar con la copia' }),
+};

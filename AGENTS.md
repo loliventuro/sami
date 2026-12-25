@@ -205,8 +205,7 @@ the index's last-updated line too.
 Specs describe intent for builders; the guide describes usage for people. No
 technical jargon.
 
-**Trigger:** the first feature the owner can use. Until then this rule is written
-down and not yet active, and `docs/guia-de-uso.md` says so.
+**Active** since the first version.
 
 ## The Changelog Rule
 
@@ -219,8 +218,7 @@ Writing it at release time does not work: by then the change is a diff nobody ca
 translate back into a sentence, and whatever build step reads this file has
 already run.
 
-**Trigger:** there is a first distributable version. Until then, `CHANGELOG.md`
-says so.
+**Active** since 0.1.0.
 
 ## Quality Bar
 

@@ -1,9 +1,12 @@
 # Guía de uso
 
-Todo lo que se puede hacer con Sami, un tema por archivo en `docs/guia/`.
+Todo lo que se puede hacer con Sami, un tema por archivo.
 
-Última actualización: —
-
-> **Todavía no hay nada para usar.** Los temas se escriben junto con cada función.
+Última actualización: 25 de diciembre de 2026
 
 ## Temas
+
+- [Instalarla en el iPad](guia/instalar.md)
+- [El día a día](guia/dia-a-dia.md): Hoy, Semana, Áreas, Rutinas y Notas
+- [Avisos y Calendario](guia/avisos.md)
+- [Tus datos y las copias](guia/copias.md)
