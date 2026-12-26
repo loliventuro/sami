@@ -13,8 +13,16 @@ repository is public.
   look and a childlike pastel one were rejected; small cute details may come
   later, only if asked.
 - **Reminders** go to the iPad Calendar through a button. The owner chose it.
-- **Not proven yet, only the iPad can:** installing, opening without internet,
-  the share sheet to Calendar with its alarm, saving a copy to Archivos.
+- **Proven on the owner's iPad (2026-12-26):** installing from Safari, opening
+  without internet.
+- **Failing on the iPad (2026-12-26):** *Al Calendario*. A test reminder never
+  reached the Calendar. The event file itself looks right (generated and read on
+  the Mac), so the suspect is the handover in `entregar` (`app/js/app.js`): the
+  share sheet may not offer Calendar for this file. **Not confirmed:** the owner
+  was asked whether Calendar appears in that list and has not answered yet. The
+  button also turns to *Pasado* when the sheet closes with any choice, even if
+  no event was saved.
+- **Not proven yet, only the iPad can:** saving a copy to Archivos.
 - **Next:** loading the owner's own information. It never enters the
   repository. The way is a backup file restored from *Ajustes* › *Recuperar una
   copia*, which **replaces** whatever is loaded: ask first.
