@@ -24,6 +24,16 @@ export const distancia = (desde, hasta) => Math.round((aUTC(hasta) - aUTC(desde)
 export const diaSemana = (f) => (aUTC(f).getUTCDay() + 6) % 7; // 0 = lunes
 export const lunesDe = (f) => sumar(f, -diaSemana(f));
 export const semanaDe = (f) => Array.from({ length: 7 }, (_, i) => sumar(lunesDe(f), i));
+/** Todos los días que se ven en la hoja del mes, de lunes a domingo. */
+export function mesEntero(f) {
+  const primero = `${f.slice(0, 8)}01`, lunes = lunesDe(primero), fin = sumar(moverMes(f, 1), -1);
+  return Array.from({ length: distancia(lunes, sumar(lunesDe(fin), 6)) + 1 }, (_, i) => sumar(lunes, i));
+}
+export function moverMes(f, cuantos) {
+  const d = aUTC(`${f.slice(0, 8)}01`);
+  d.setUTCMonth(d.getUTCMonth() + cuantos);
+  return deUTC(d);
+}
 export const numero = (f) => Number(f.slice(8));
 export const mes = (f) => MESES[Number(f.slice(5, 7)) - 1];
 export const corta = (f) => `${numero(f)} de ${mes(f)}`;

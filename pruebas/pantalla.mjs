@@ -34,6 +34,8 @@ const foto = async (n) => {
     await p.setViewportSize({ width, height });
     const sobra = await p.evaluate(() => [document.documentElement, document.querySelector('#hoja')].map((e) => e.scrollWidth - e.clientWidth));
     assert.ok(Math.max(...sobra) <= 0, `${n} ${o}: se sale de costado ${sobra}`);
+    const afuera = await p.locator('.tarjeta .fila:visible, .tarjeta .renglon:visible').evaluateAll((fs) => fs.filter((f) => f.getBoundingClientRect().right > f.closest('.tarjeta').getBoundingClientRect().right - 8).map((f) => f.textContent));
+    assert.deepEqual(afuera, [], `${n} ${o}: renglones que se salen de su tarjeta`);
     const chicos = await p.locator('#hoja button:visible, #solapas button:visible').evaluateAll((bs) => bs.filter((b) => b.offsetHeight < 43 || b.offsetWidth < 43).map((b) => b.className + b.textContent));
     assert.deepEqual(chicos, [], `${n} ${o}: botones chicos para el dedo`);
     if (fotos) await p.screenshot({ path: `${fotos}/${n}-${o}.png` });
@@ -54,7 +56,7 @@ await seccion('Hoy');
 await p.getByLabel('Prioridad 1', { exact: true }).fill('Cerrar el informe del mes');
 await p.getByLabel('Prioridad 2', { exact: true }).fill('Responder a <b>todos</b>');
 await p.getByRole('checkbox', { name: 'Prioridad 1 hecha' }).tap();
-assert.equal(await p.locator('.prioridades input.hecha').count(), 1);
+assert.equal(await p.locator('.prioridades .hecha').count(), 1);
 for (const [t, h, area] of [['Equipo', '09:30', 'Oficina'], ['Revisión de diseño con clientes', '10:00', 'Desarrollo'], ['Médico', '17:00', 'Personal']]) {
   await boton('Agregar reunión', { exact: true }).tap();
   await p.getByLabel('Con quién o sobre qué').fill(t);
@@ -139,7 +141,7 @@ await seccion('Ajustes');
 [baja] = await Promise.all([p.waitForEvent('download'), boton('Guardar una copia').tap()]);
 await p.getByText('Última copia').waitFor();
 const archivo = await baja.path(), antes = JSON.parse(await leer());
-await boton('Frutilla').tap();
+await boton('Rosa').tap();
 await foto('ajustes');
 await p.evaluate(() => localStorage.clear());
 await p.reload();
@@ -159,7 +161,7 @@ srv.closeAllConnections();
 await p.reload();
 await p.getByText('Buen día, Ana').waitFor();
 assert.equal(await p.getByLabel('Prioridad 2', { exact: true }).inputValue(), 'Responder a <b>todos</b>');
-assert.ok(await p.evaluate(() => document.fonts.load('20px Caprasimo').then((f) => f.length)));
+assert.ok(await p.evaluate(() => document.fonts.load('20px Figtree').then((f) => f.length)));
 await ctx.setOffline(false);
 
 // Una versión nueva: se ofrece, entra y no toca los datos

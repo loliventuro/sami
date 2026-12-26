@@ -8,21 +8,10 @@ export const porArea = (datos, hs) =>
 export const reunionesDe = (datos, f) =>
   datos.reuniones.filter((r) => r.fecha === f).sort((a, b) => a.hora.localeCompare(b.hora));
 
-/** Lugar que necesita un título para leerse aunque la reunión sea corta. */
-const AIRE = 150;
-/** Reparte las reuniones en renglones para que ninguna tape a otra. */
-export function linea(reuniones) {
-  const finales = [];
-  const bloques = reuniones.map((r) => {
-    const ini = aMinutos(r.hora), fin = Math.min(1440, ini + r.dur);
-    let carril = finales.findIndex((f) => f <= ini);
-    if (carril < 0) carril = finales.length;
-    finales[carril] = Math.max(fin, ini + AIRE);
-    return { ...r, ini, fin, carril };
-  });
-  const desde = Math.min(8 * 60, ...bloques.map((b) => Math.floor(b.ini / 60) * 60));
-  const hasta = Math.max(20 * 60, ...bloques.map((b) => Math.ceil(b.fin / 60) * 60));
-  return { bloques, desde, hasta, carriles: Math.max(1, finales.length) };
+/** Separa las reuniones de un día según la hora. */
+export function partir(reuniones, ahora) {
+  const ini = (r) => aMinutos(r.hora), fin = (r) => ini(r) + r.dur;
+  return { terminadas: reuniones.filter((r) => fin(r) <= ahora), enCurso: reuniones.filter((r) => ini(r) <= ahora && fin(r) > ahora), siguen: reuniones.filter((r) => ini(r) > ahora) };
 }
 
 function enAnio(fecha, anio) {

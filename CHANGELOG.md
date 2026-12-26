@@ -2,6 +2,13 @@
 
 Qué cambió en cada versión, contado para quien usa Sami.
 
+## 0.2.0
+
+- Diseño nuevo de punta a punta: tarjetas redondeadas, colores pastel y un perro que te cuenta qué sigue.
+- En Hoy ves los números del día arriba, un calendario del mes para saltar a cualquier fecha y las reuniones en orden, con la hora actual marcada.
+- Las horas del día se ven en un anillo por área, y las de la semana en columnas.
+- Cinco colores nuevos para elegir en Ajustes: Lila, Rosa, Menta, Cielo y Manteca.
+
 ## 0.1.0
 
 - Primera versión: Hoy, Semana, Áreas, Rutinas, Notas, Avisos y Ajustes.

@@ -1,9 +1,10 @@
 import { html, icono, tilde } from '../html.js';
+import { perro } from '../dibujos.js';
 import { corta } from '../fechas.js';
 
 function hojaDeNota(datos, n) {
   const r = datos.reuniones.find((x) => x.id === n.reunion);
-  return html`<article class="nota">
+  return html`<article class="nota tarjeta">
     <input class="grande" data-campo="notaTitulo" data-id="${n.id}" value="${n.titulo}" placeholder="Título de la nota" aria-label="Título de la nota">
     <p class="vacio">${corta(n.fecha)}${r && `, reunión de las ${r.hora}`}</p>
     ${n.reunion && datos.rutinas.reunion.length > 0 && html`<ul class="lista guia">${datos.rutinas.reunion.map((p) => html`<li class="fila">
@@ -25,7 +26,7 @@ export function notas(datos, ui) {
   const orden = [...datos.notas].sort((a, b) => b.fecha.localeCompare(a.fecha)), abierta = datos.notas.find((n) => n.id === ui.nota);
   return html`<header class="titulo"><h1>Notas</h1>
       <div class="pasar"><button type="button" class="lleno" data-accion="notaNueva">${icono('mas')}Escribir nota</button></div></header>
-    ${orden.length === 0 ? html`<p class="invitacion">Acá quedan las notas de tus reuniones. Para escribir la de una reunión, tocala en Hoy y elegí “Tomar notas”.</p>`
+    ${orden.length === 0 ? html`<div class="tarjeta invitacion">${perro}<p>Acá quedan las notas de tus reuniones. Para escribir la de una reunión, tocala en Hoy y elegí “Tomar notas”.</p></div>`
       : html`<div class="cuaderno"><ul class="indice">${orden.map((n) => html`<li><button type="button" data-accion="abrirNota" data-id="${n.id}" ${n.id === ui.nota && html`aria-current="true"`}><b>${n.titulo || 'Sin título'}</b><small>${corta(n.fecha)}</small></button></li>`)}</ul>
-        ${abierta ? hojaDeNota(datos, abierta) : html`<p class="invitacion">Elegí una nota para leerla o seguir escribiendo.</p>`}</div>`}`;
+        ${abierta ? hojaDeNota(datos, abierta) : html`<div class="tarjeta invitacion">${perro}<p>Elegí una nota para leerla o seguir escribiendo.</p></div>`}</div>`}`;
 }

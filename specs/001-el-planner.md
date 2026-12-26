@@ -10,11 +10,16 @@ to stall, is cheap to change, and the owner has not decided it.
 *Asked.* A personal planner in Spanish, installed on an iPad Air 11" M3 from
 Safari, with a pretty, personal design.
 
+**The look** follows four dashboards the owner sent on 2026-12-26, open to
+iteration: light background, very rounded cards in pastels, a big greeting by
+name, the day's numbers on top, month and agenda on the right, soft illustration.
+The first look (a cloth-bound notebook) was rejected. *Assumed:* the dog.
+
 ## What enters
 
 *Asked:* the sections and their subjects. *Assumed:* the detail of each.
 
-- **Hoy** — the day's line with its meetings; three priorities; hours logged
+- **Hoy** — the day's numbers, a month to jump to any date, the meetings in order; three priorities; hours logged
   against a daily goal, each one markable as already passed to the work system;
   the reminders that are due or near; the morning and end-of-day routines.
   Priorities left undone the day before can be brought over with a button.
@@ -26,7 +31,7 @@ Safari, with a pretty, personal design.
 - **Notas** — tied to a meeting or loose. A next step can become a task.
 - **Avisos** — birthdays, the dogs' vaccines, exercise, others. Once, yearly or on
   chosen weekdays, with days of advance notice.
-- **Ajustes** — name, one of five covers, area names, daily goal, backups.
+- **Ajustes** — name, one of five colours, area names, daily goal, backups.
 
 ## What does not
 
@@ -65,4 +70,3 @@ and offline.
 ## Agent notes
 
 - An earlier sketch was built in a session whose files were not kept.
-- The owner mentioned screenshots as a design reference; they have not arrived.

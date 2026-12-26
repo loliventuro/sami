@@ -40,11 +40,15 @@ test('Hoy muestra lo que se acerca, lo vencido sin hacer, y no lo ya hecho', () 
   assert.equal(R.avisosPara(d({ ...a, hechos: ['2026-03-10'] }), '2026-03-15').length, 0);
   assert.equal(R.avisosPara(d({ ...a, hechos: ['2026-03-10'] }), '2026-03-10')[0].hecho, true);
 });
-test('dos reuniones a la misma hora no se tapan y la línea se estira', () => {
-  const r = (id, hora, dur) => ({ id, hora, dur });
-  const l = R.linea([r('a', '07:30', 60), r('b', '08:00', 60), r('c', '08:30', 30), r('d', '20:30', 60)]);
-  assert.deepEqual(l.bloques.map((b) => b.carril), [0, 1, 2, 0]);
-  assert.deepEqual([l.desde, l.hasta, l.carriles], [420, 1320, 3]);
+test('una reunión en curso no terminó ni está por venir', () => {
+  const r = (id, hora, dur) => ({ id, hora, dur }), p = R.partir([r('a', '09:00', 30), r('b', '09:30', 60), r('c', '11:00', 30)], 600);
+  assert.deepEqual([p.terminadas, p.enCurso, p.siguen].map((l) => l.map((x) => x.id)), [['a'], ['b'], ['c']]);
+});
+test('el mes se dibuja en semanas enteras desde el lunes', () => {
+  const m = F.mesEntero('2026-12-25');
+  assert.deepEqual([m[0], m.at(-1), m.length], ['2026-11-30', '2027-01-03', 35]);
+  assert.equal(F.moverMes('2026-12-31', 1), '2027-01-01');
+  assert.equal(F.moverMes('2026-01-15', -1), '2025-12-01');
 });
 test('las horas se suman por área', () => {
   const datos = { areas: [{ id: 'a1' }, { id: 'a2' }], horas: [{ fecha: '2026-01-01', area: 'a1', min: 30 }, { fecha: '2026-01-01', area: 'a1', min: 45 }, { fecha: '2026-01-02', area: 'a2', min: 60 }] };

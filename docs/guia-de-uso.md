@@ -2,7 +2,7 @@
 
 Todo lo que se puede hacer con Sami, un tema por archivo.
 
-Última actualización: 25 de diciembre de 2026
+Última actualización: 26 de diciembre de 2026
 
 ## Temas
 

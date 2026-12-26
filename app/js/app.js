@@ -1,6 +1,7 @@
 import { html, icono } from './html.js';
+import { carita } from './dibujos.js';
 import { abrir, guardar, hacerCopia, leerCopia, nuevoId, tocarDia, verDia, CLAVE } from './datos.js';
-import { esFecha, esHora, hoy as fechaDeHoy, lunesDe, minutosAhora, sumar } from './fechas.js';
+import { esFecha, esHora, hoy as fechaDeHoy, lunesDe, minutosAhora, moverMes, sumar } from './fechas.js';
 import { firma } from './reglas.js';
 import { evento } from './calendario.js';
 import { fichas } from './fichas.js';
@@ -17,7 +18,7 @@ const $ = (s) => document.querySelector(s);
 const hoja = $('#hoja'), ficha = $('#ficha'), mensaje = $('#mensaje');
 
 let { datos, ilegible } = abrir(localStorage);
-const ui = { vista: 'hoy', hoy: fechaDeHoy(), ahora: minutosAhora(), fecha: fechaDeHoy(), semana: fechaDeHoy(), nota: null, abiertas: new Set() };
+const ui = { vista: 'hoy', hoy: fechaDeHoy(), ahora: minutosAhora(), fecha: fechaDeHoy(), semana: fechaDeHoy(), mes: null, nota: null, abiertas: new Set() };
 let copiaLeida = null, deshacer = null, reloj = 0;
 
 // ---------------------------------------------------------------- guardar y dibujar
@@ -39,11 +40,11 @@ function cambiar(fn, { dibuja = true, borrado } = {}) {
 function dibujar() {
   const activo = document.activeElement, clave = hoja.contains(activo) ? JSON.stringify(activo.dataset) : null;
   document.documentElement.dataset.tapa = datos.ajustes.tapa;
-  $('#solapas').innerHTML = html`<span class="marca">Sami</span>${Object.entries(VISTAS).map(([k, [n]]) => html`<button type="button" data-accion="ir" data-vista="${k}" ${k === ui.vista && html`aria-current="page"`}>${n}</button>`)}`;
+  $('#solapas').innerHTML = html`<span class="marca">${carita}<b>Sami</b></span>${Object.entries(VISTAS).map(([k, [n]]) => html`<button type="button" data-accion="ir" data-vista="${k}" ${k === ui.vista && html`aria-current="page"`}>${icono(k)}<span>${n}</span></button>`)}`;
   hoja.className = `v-${ui.vista}`;
   hoja.innerHTML = VISTAS[ui.vista][1](datos, ui);
-  $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--tapa').trim();
-  hoja.querySelectorAll('.crece').forEach(crecer);
+  $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
+  hoja.querySelectorAll('.crece, .alto').forEach(crecer);
   if (clave && clave !== '{}') [...hoja.querySelectorAll('button,input,textarea')].find((e) => JSON.stringify(e.dataset) === clave)?.focus({ preventScroll: true });
 }
 function ir(vista) { ui.vista = vista; dibujar(); hoja.scrollTop = 0; }
@@ -95,11 +96,13 @@ const acciones = {
   callar,
   ficha: (d) => abrirFicha(d.ficha, d),
   cerrarFicha: () => ficha.close(),
-  moverDia: (d) => { ui.fecha = sumar(ui.fecha, Number(d.dias)); dibujar(); },
-  irHoy: () => { ui.fecha = ui.hoy; dibujar(); },
+  moverDia: (d) => { ui.fecha = sumar(ui.fecha, Number(d.dias)); ui.mes = null; dibujar(); },
+  irHoy: () => { ui.fecha = ui.hoy; ui.mes = null; dibujar(); },
+  moverMes: (d) => { ui.mes = moverMes(ui.mes ?? ui.fecha, Number(d.meses)); dibujar(); },
+  elegirDia: (d) => { ui.fecha = d.fecha; ui.mes = null; dibujar(); },
   moverSemana: (d) => { ui.semana = sumar(ui.semana, Number(d.dias)); dibujar(); },
   irSemana: () => { ui.semana = ui.hoy; dibujar(); },
-  abrirDia: (d) => { ui.fecha = d.fecha; ir('hoy'); },
+  abrirDia: (d) => { ui.fecha = d.fecha; ui.mes = null; ir('hoy'); },
   prioridad: (d) => cambiar(() => { const p = tocarDia(datos, ui.fecha).prioridades[d.i]; p.hecha = !p.hecha; }),
   traerAyer: () => cambiar(() => {
     const quedaron = verDia(datos, sumar(ui.fecha, -1)).prioridades.filter((p) => p.texto.trim() && !p.hecha);
@@ -234,7 +237,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('input', (e) => {
   const c = e.target.dataset?.campo;
   if (c) cambiar(() => campos[c](e.target.dataset, e.target.value), { dibuja: false });
-  if (e.target.classList.contains('crece')) crecer(e.target);
+  if (e.target.matches('.crece, .alto')) crecer(e.target);
 });
 document.addEventListener('change', (e) => {
   const { cambio, campo } = e.target.dataset ?? {};
@@ -252,7 +255,7 @@ document.addEventListener('submit', (e) => {
   } else ficha.close();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && e.target.matches('input[data-campo]')) e.target.blur();
+  if (e.key === 'Enter' && e.target.matches('input[data-campo], .alto')) { e.preventDefault(); e.target.blur(); }
 });
 hoja.addEventListener('toggle', (e) => {
   const a = e.target.dataset.area;
@@ -270,10 +273,13 @@ function marcarHora() {
     if (lunesDe(ui.semana) === lunesDe(antes)) ui.semana = ui.hoy;
     return dibujar();
   }
-  const l = hoja.querySelector('.linea'), i = l?.querySelector('.ahora');
-  if (i) i.style.left = `${((ui.ahora - l.dataset.desde) / (l.dataset.hasta - l.dataset.desde)) * 100}%`;
+  // Sólo si nadie está escribiendo: redibujar cortaría lo que se está tipeando.
+  if (ui.vista === 'hoy' && !hoja.querySelector('input:focus, textarea:focus')) dibujar();
 }
 setInterval(marcarHora, 60000);
+const medir = () => hoja.querySelectorAll('.crece, .alto').forEach(crecer);
+window.addEventListener('resize', medir);
+document.fonts.ready.then(medir);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) marcarHora(); });
 
 dibujar();

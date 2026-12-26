@@ -1,6 +1,6 @@
 # El día a día
 
-**Hoy.** Tocá una hora de la línea para agregar una reunión, o la reunión para cambiarla. Escribí hasta tres prioridades y tildalas. Si ayer quedó algo sin hacer, un botón lo trae. En Horas cargás cuánto trabajaste; tocá **Sin pasar** cuando ya las cargaste en el sistema del trabajo. Con las flechas vas a otros días.
+**Hoy.** Arriba tenés los números del día. En el calendario tocás cualquier fecha para abrirla; el punto rosa marca los días con reuniones o avisos. En Reuniones, el **+** agrega una y tocando la reunión la cambiás. Escribí hasta tres prioridades y tildalas. Si ayer quedó algo sin hacer, un botón lo trae. En Horas, el **+** carga cuánto trabajaste; tocá **Sin pasar** cuando ya las cargaste en el sistema del trabajo. Con las flechas vas a otros días y **Volver a hoy** te trae de vuelta.
 
 **Semana.** Los siete días juntos, el foco de la semana y las horas por área. Tocá un día para abrirlo.
 
