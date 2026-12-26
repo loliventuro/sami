@@ -14,10 +14,12 @@ to run the project.
 
 ## Memory
 
-This project is worked on from the cloud, so its memory is the claude.ai project
-memory, not a folder on a computer. meto2's index generator is not used here.
-The rules that still hold: one subject per document, and a one-line description
-that answers "do I open this or not?". Nothing private goes in this repository.
+`docs/estado.md` says where the project stands: read it at the start of a session
+and update it when something in it changes. It is the only memory both places
+share: this project is worked on from the owner's Mac and from the claude.ai
+project, which also keeps notes of its own that a session on the Mac cannot see.
+meto2's index generator is not used here. **Nothing private goes in this
+repository**, `docs/estado.md` included.
 
 ## Tooling
 

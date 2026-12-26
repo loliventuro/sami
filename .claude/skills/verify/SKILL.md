@@ -21,7 +21,7 @@ npm test                                             # rules, stored data, calen
 NODE_PATH=$(npm root -g) npm run pantalla /tmp/fotos # the whole app; prints "Pantalla: todo bien"
 ```
 
-The second needs Playwright on the machine and an existing folder for the
+The second needs Playwright on the machine (the cloud has it; a Mac may not) and an existing folder for the
 pictures (each section at iPad landscape `h`, portrait `v` and half screen `m`).
 Look at them. It serves its own copy of `app/` on a free port.
 
