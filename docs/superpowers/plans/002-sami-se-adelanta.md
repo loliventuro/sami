@@ -13,7 +13,7 @@ no drawing; a new `vistas/resumen.js` turns that into sentences and buttons;
 
 **Spec:** `specs/002-sami-se-adelanta.md`
 
-**Status:** waiting for the owner's approval. No app code before it.
+**Status:** approved by the owner on 2026-12-26. Tasks 1 to 4 are built; the gate is open.
 
 ## Global Constraints
 
@@ -84,7 +84,7 @@ momento(ahora)               // 'manana' before 13:00, 'dia' before 18:00, then 
 panorama(reuniones, ahora)   // { total, faltan, enCurso, proxima, libre: { desde, hasta } | null }
 porDonde(datos, hoy)         // { tipo: 'tarea' | 'prioridad', id | i, texto, faltan } | null
 pasando(datos, hoy)          // [{ tipo: 'tarea' | 'aviso', id, texto, faltan } | { tipo: 'horas', min, fecha }]
-quedo(datos, hoy)            // { prioridades: [texto], tareas: [task] }
+quedo(datos, hoy)            // { prioridades: [{ i, texto }], tareas: [task] }
 ```
 
 `libre` is the first stretch of 30 minutes or more after the current meeting, or the

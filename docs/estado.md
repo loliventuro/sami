@@ -31,7 +31,9 @@ repository is public.
   gets ahead, with fixed rules, free and offline: what today holds, what is
   slipping, where to start; (2) an AI chat **inside** Sami that can also change
   the planner after a yes. The owner chose it knowing it is paid per use, needs
-  internet and sends out what is needed to answer. Neither has a spec yet. The
+  internet and sends out what is needed to answer. Part 1 is `specs/002`,
+  version 0.5.0: built and tested on the Mac on 2026-12-26, not published; the
+  owner sees it first, then tries it on the iPad. Part 2 has no spec yet. The
   chat's spec must settle product principles 1 and 3 in `AGENTS.md` and the
   policy in `app/index.html`, which today forbid it. References: four reels of
   life dashboards (habits, money, goals, trips), none of those requested yet.

@@ -1,7 +1,7 @@
 # 002 — Sami gets ahead
 
-**Status:** waiting for the owner's approval of the plan in
-`docs/superpowers/plans/002-sami-se-adelanta.md`. *Asked* is what the owner
+**Status:** approved by the owner on 2026-12-26 with the plan in
+`docs/superpowers/plans/002-sami-se-adelanta.md`; built, not yet used on the iPad. *Asked* is what the owner
 requested or approved in conversation on 2026-12-26. *Assumed* was chosen by the
 agent, is cheap to change, and the owner has not decided it.
 

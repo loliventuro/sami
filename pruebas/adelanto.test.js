@@ -56,7 +56,7 @@ test('se está pasando lo vencido y las horas del trabajo principal sin pasar', 
 test('lo que quedó no repite lo que ya está en mañana', () => {
   const d = con({ tareas: [tarea('hoy', HOY), tarea('lista', HOY, true)], dias: conPrioridades({ [HOY]: ['Uno', 'Dos ', '*Tres'], [MANANA]: [' Dos'] }) });
   const q = R.quedo(d, HOY);
-  assert.deepEqual([q.prioridades, q.tareas.map((t) => t.id)], [['Uno'], ['hoy']]);
+  assert.deepEqual([q.prioridades, q.tareas.map((t) => t.id)], [[{ i: 0, texto: 'Uno' }], ['hoy']]);
 });
 test('las reuniones se cuentan en una frase', () => {
   const dos = [reunion('10:00', 60), reunion('15:00', 30)], decir = (rs, ahora) => frase(R.panorama(rs, ahora), ahora);

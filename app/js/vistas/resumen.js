@@ -35,7 +35,7 @@ function cierre(datos, ui) {
   const { prioridades, tareas } = quedo(datos, ui.hoy);
   if (!prioridades.length && !tareas.length) return html`<h2>Cierre del día</h2><p class="vacio">No quedó nada pendiente de hoy.</p>`;
   return html`<div class="cabeza"><h2>Quedó sin hacer</h2><button type="button" class="suave" data-accion="pasarAManana">Pasar a mañana</button></div>
-    <ul class="lista">${prioridades.map((t) => html`<li class="fila"><span class="texto">${t}</span></li>`)}${tareas.map((t) => html`<li class="fila"><button type="button" class="texto" data-accion="ficha" data-ficha="tarea" data-id="${t.id}">${t.texto}</button></li>`)}</ul>`;
+    <ul class="lista">${prioridades.map((p) => html`<li class="fila">${tilde(false, `Hecha: ${p.texto}`, html`data-accion="prioridad" data-i="${p.i}"`)}<span class="texto">${p.texto}</span></li>`)}${tareas.map((t) => html`<li class="fila">${tilde(false, `Hecha: ${t.texto}`, html`data-accion="tarea" data-id="${t.id}"`)}<button type="button" class="texto" data-accion="ficha" data-ficha="tarea" data-id="${t.id}">${t.texto}</button></li>`)}</ul>`;
 }
 
 const filas = {

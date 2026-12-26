@@ -122,5 +122,5 @@ export function pasando(datos, hoy) {
 /** Lo de hoy que quedó sin hacer y todavía no está en mañana. */
 export function quedo(datos, hoy) {
   const manana = verDia(datos, sumar(hoy, 1)).prioridades.map((p) => p.texto.trim());
-  return { prioridades: sinHacer(datos, hoy).map((p) => p.texto).filter((t) => !manana.includes(t)), tareas: tareasDe(datos, hoy).filter((t) => !t.hecha) };
+  return { prioridades: sinHacer(datos, hoy).filter((p) => !manana.includes(p.texto)).map(({ i, texto }) => ({ i, texto })), tareas: tareasDe(datos, hoy).filter((t) => !t.hecha) };
 }
