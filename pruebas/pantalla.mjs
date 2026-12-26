@@ -36,7 +36,7 @@ const foto = async (n) => {
     assert.ok(Math.max(...sobra) <= 0, `${n} ${o}: se sale de costado ${sobra}`);
     const afuera = await p.locator('.tarjeta .fila:visible, .tarjeta .renglon:visible').evaluateAll((fs) => fs.filter((f) => f.getBoundingClientRect().right > f.closest('.tarjeta').getBoundingClientRect().right - 8).map((f) => f.textContent));
     assert.deepEqual(afuera, [], `${n} ${o}: renglones que se salen de su tarjeta`);
-    const chicos = await p.locator('#hoja button:visible, #solapas button:visible').evaluateAll((bs) => bs.filter((b) => b.offsetHeight < 43 || b.offsetWidth < 43).map((b) => b.className + b.textContent));
+    const chicos = await p.locator('#hoja button:visible, #solapas button:visible').evaluateAll((bs) => bs.filter((b) => b.offsetHeight < 43 || (b.offsetWidth < 43 && !b.matches('.cita'))).map((b) => b.className + b.textContent));
     assert.deepEqual(chicos, [], `${n} ${o}: botones chicos para el dedo`);
     if (fotos) await p.screenshot({ path: `${fotos}/${n}-${o}.png` });
   }
@@ -132,8 +132,12 @@ await foto('rutinas');
 await seccion('Semana');
 await p.getByLabel('El foco de la semana').fill('Terminar el informe');
 await foto('semana');
+await boton('Agregar reunión el viernes a las 15').tap();
+assert.deepEqual(await p.locator('dialog [type=date], dialog [type=time]').evaluateAll((c) => c.map((x) => x.value)), ['2026-03-13', '15:00']);
+await boton('Cancelar').tap();
 await seccion('Hoy');
 await foto('hoy');
+await p.locator('#hoja').evaluate((e) => { e.scrollTop = 0; });
 
 // Una copia, borrar todo, recuperarla: tiene que quedar igual
 const leer = () => p.evaluate(() => localStorage.getItem('sami.datos'));
@@ -141,7 +145,7 @@ await seccion('Ajustes');
 [baja] = await Promise.all([p.waitForEvent('download'), boton('Guardar una copia').tap()]);
 await p.getByText('Última copia').waitFor();
 const archivo = await baja.path(), antes = JSON.parse(await leer());
-await boton('Rosa').tap();
+await boton('Salvia').tap();
 await foto('ajustes');
 await p.evaluate(() => localStorage.clear());
 await p.reload();

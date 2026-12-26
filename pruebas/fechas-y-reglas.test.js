@@ -44,6 +44,11 @@ test('una reunión en curso no terminó ni está por venir', () => {
   const r = (id, hora, dur) => ({ id, hora, dur }), p = R.partir([r('a', '09:00', 30), r('b', '09:30', 60), r('c', '11:00', 30)], 600);
   assert.deepEqual([p.terminadas, p.enCurso, p.siguen].map((l) => l.map((x) => x.id)), [['a'], ['b'], ['c']]);
 });
+test('dos reuniones a la misma hora no se tapan y el horario se estira', () => {
+  const r = (id, hora, dur) => ({ id, hora, dur }), u = R.ubicar([r('a', '07:30', 60), r('b', '08:00', 15), r('c', '08:30', 30), r('d', '20:30', 60)]);
+  assert.deepEqual(u.map((b) => [b.carril, b.carriles]), [[0, 2], [1, 2], [0, 2], [0, 1]]);
+  assert.deepEqual([R.horario(u), R.horario([])], [[7, 22], [8, 20]]);
+});
 test('el mes se dibuja en semanas enteras desde el lunes', () => {
   const m = F.mesEntero('2026-12-25');
   assert.deepEqual([m[0], m.at(-1), m.length], ['2026-11-30', '2027-01-03', 35]);

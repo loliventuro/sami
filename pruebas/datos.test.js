@@ -7,7 +7,7 @@ import { conVersion, leerSW } from '../herramientas/version.mjs';
 const almacen = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
 function lleno() {
   const d = inicial();
-  d.ajustes = { nombre: 'Ana', tapa: 'menta', meta: 300, ultimaCopia: '2026-01-01' };
+  d.ajustes = { nombre: 'Ana', tapa: 'salvia', meta: 300, ultimaCopia: '2026-01-01' };
   d.areas[0].nombre = 'Oficina';
   d.dias['2026-01-01'] = { prioridades: [{ texto: 'Uno', hecha: true }, { texto: '', hecha: false }, { texto: '', hecha: false }], rutinas: { manana: ['m1'], fin: [] } };
   d.semanas['2025-12-29'] = { foco: 'Descansar' };

@@ -2,6 +2,12 @@
 
 Qué cambió en cada versión, contado para quien usa Sami.
 
+## 0.3.0
+
+- Diseño más sobrio: blanco, líneas finas, negro y colores apagados. Se fue el perro.
+- La Semana ahora tiene horarios: ves cada reunión en su lugar, la hora actual marcada, y tocando un hueco agregás una.
+- Colores para elegir en Ajustes: Ciruela, Grafito, Salvia, Tinta y Arcilla.
+
 ## 0.2.0
 
 - Diseño nuevo de punta a punta: tarjetas redondeadas, colores pastel y un perro que te cuenta qué sigue.

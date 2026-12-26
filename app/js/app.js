@@ -1,5 +1,4 @@
 import { html, icono } from './html.js';
-import { carita } from './dibujos.js';
 import { abrir, guardar, hacerCopia, leerCopia, nuevoId, tocarDia, verDia, CLAVE } from './datos.js';
 import { esFecha, esHora, hoy as fechaDeHoy, lunesDe, minutosAhora, moverMes, sumar } from './fechas.js';
 import { firma } from './reglas.js';
@@ -40,7 +39,7 @@ function cambiar(fn, { dibuja = true, borrado } = {}) {
 function dibujar() {
   const activo = document.activeElement, clave = hoja.contains(activo) ? JSON.stringify(activo.dataset) : null;
   document.documentElement.dataset.tapa = datos.ajustes.tapa;
-  $('#solapas').innerHTML = html`<span class="marca">${carita}<b>Sami</b></span>${Object.entries(VISTAS).map(([k, [n]]) => html`<button type="button" data-accion="ir" data-vista="${k}" ${k === ui.vista && html`aria-current="page"`}>${icono(k)}<span>${n}</span></button>`)}`;
+  $('#solapas').innerHTML = html`<span class="marca"><small>${datos.ajustes.nombre}</small>Sami</span>${Object.entries(VISTAS).map(([k, [n]]) => html`<button type="button" data-accion="ir" data-vista="${k}" ${k === ui.vista && html`aria-current="page"`}>${icono(k)}<span>${n}</span></button>`)}`;
   hoja.className = `v-${ui.vista}`;
   hoja.innerHTML = VISTAS[ui.vista][1](datos, ui);
   $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
@@ -274,7 +273,7 @@ function marcarHora() {
     return dibujar();
   }
   // Sólo si nadie está escribiendo: redibujar cortaría lo que se está tipeando.
-  if (ui.vista === 'hoy' && !hoja.querySelector('input:focus, textarea:focus')) dibujar();
+  if (['hoy', 'semana'].includes(ui.vista) && !hoja.querySelector('input:focus, textarea:focus')) dibujar();
 }
 setInterval(marcarHora, 60000);
 const medir = () => hoja.querySelectorAll('.crece, .alto').forEach(crecer);

@@ -15,7 +15,7 @@ const marco = (titulo, form, d, cuerpo, { boton = 'Guardar', borrar, extra } = {
 
 export const fichas = {
   reunion(datos, ui, d) {
-    const r = datos.reuniones.find((x) => x.id === d.id) ?? { titulo: '', fecha: ui.fecha, hora: d.hora ?? '10:00', dur: 30, area: 'a1' };
+    const r = datos.reuniones.find((x) => x.id === d.id) ?? { titulo: '', fecha: d.fecha ?? ui.fecha, hora: d.hora ?? '10:00', dur: 30, area: 'a1' };
     const nota = r.id && datos.notas.some((n) => n.reunion === r.id);
     return marco(r.id ? 'Reunión' : 'Agregar reunión', 'reunion', d, html`
       <label class="campo">Con quién o sobre qué<input name="titulo" value="${r.titulo}" autocomplete="off"></label>

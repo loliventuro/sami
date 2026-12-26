@@ -11,9 +11,12 @@ to stall, is cheap to change, and the owner has not decided it.
 Safari, with a pretty, personal design.
 
 **The look** follows four dashboards the owner sent on 2026-12-26, open to
-iteration: light background, very rounded cards in pastels, a big greeting by
-name, the day's numbers on top, month and agenda on the right, soft illustration.
-The first look (a cloth-bound notebook) was rejected. *Assumed:* the dog.
+iteration: a greeting by name, the day's numbers on top, month and agenda on
+the right. The owner then asked for something **not so childish**, with two
+references: a calendar app (white, hairlines, black, pastels only on events, a
+week with hours) and a dashboard with a dark sidebar and muted tones. So: no
+illustrations, no candy colours, no bubbly shapes. Rejected before: a cloth-bound
+notebook, and a soft pastel version with a dog.
 
 ## What enters
 
@@ -23,7 +26,8 @@ The first look (a cloth-bound notebook) was rejected. *Assumed:* the dog.
   against a daily goal, each one markable as already passed to the work system;
   the reminders that are due or near; the morning and end-of-day routines.
   Priorities left undone the day before can be brought over with a button.
-- **Semana** — Monday to Sunday, one focus for the week, hours by area.
+- **Semana** — Monday to Sunday on a grid of hours, one focus for the week, hours
+  by day and by area.
 - **Áreas** — four: main job, side work and development, own projects, personal.
   Each has its tasks. Neutral names in the code; the real ones are typed in the
   app.

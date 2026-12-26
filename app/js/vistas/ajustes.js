@@ -2,7 +2,7 @@ import { html } from '../html.js';
 import { corta, duracion } from '../fechas.js';
 import { TAPAS } from '../datos.js';
 
-const COLOR = { lila: 'Lila', rosa: 'Rosa', menta: 'Menta', cielo: 'Cielo', manteca: 'Manteca' };
+const COLOR = { ciruela: 'Ciruela', grafito: 'Grafito', salvia: 'Salvia', tinta: 'Tinta', arcilla: 'Arcilla' };
 export function ajustes(datos) {
   const a = datos.ajustes;
   return html`<header class="titulo"><h1>Ajustes</h1></header><div class="columnas">

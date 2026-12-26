@@ -20,9 +20,9 @@ export function avisos(datos, ui) {
     <div class="areas">${Object.entries(NOMBRES).map(([tipo, nombre]) => {
       const suyos = datos.avisos.filter((a) => a.tipo === tipo)
         .sort((a, b) => (proxima(a, ui.hoy) ?? '').localeCompare(proxima(b, ui.hoy) ?? ''));
-      return html`<section class="tarjeta tinte ${TINTE[tipo]}"><h2><span class="burbuja">${icono(tipo)}</span>${nombre}</h2>
+      return html`<section class="tarjeta tinte ${TINTE[tipo]}"><h2>${icono(tipo)}${nombre}</h2>
         ${suyos.length === 0 ? html`<button type="button" class="suave" data-accion="ficha" data-ficha="aviso" data-tipo="${tipo}">${icono('mas')}Agregar</button>`
-          : html`<ul class="lista pastillas">${suyos.map((a) => {
+          : html`<ul class="lista">${suyos.map((a) => {
             const cambio = a.pasado && a.pasado !== firma(a);
             return html`<li class="fila"><button type="button" class="texto" data-accion="ficha" data-ficha="aviso" data-id="${a.id}"><span>${a.titulo}</span><small>${cuando(a, ui.hoy)}</small>
               ${cambio && html`<small class="vencido">Lo cambiaste después de pasarlo. Volvé a pasarlo y borrá el anterior del Calendario.</small>`}</button>

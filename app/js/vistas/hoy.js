@@ -1,5 +1,5 @@
 import { html, icono, tilde } from '../html.js';
-import { anillo, perro } from '../dibujos.js';
+import { anillo } from '../dibujos.js';
 import { DIAS, aHora, aMinutos, cuanFalta, diaSemana, distancia, duracion, mes, mesEntero, numero, sumar } from '../fechas.js';
 import { avisosPara, cae, horasDe, partir, porArea, reunionesDe, sumaMin } from '../reglas.js';
 import { verDia } from '../datos.js';
@@ -12,7 +12,7 @@ function saludo(datos, ui) {
   return n ? `${s}, ${n}` : s;
 }
 
-/** Lo que dice el perro: siempre algo que sirve para decidir qué hacer ahora. */
+/** El renglón bajo el saludo: siempre algo que sirve para decidir qué hacer ahora. */
 function consejo(ui, d, proximaReunion) {
   if (ui.fecha !== ui.hoy) return 'Estás mirando otro día. Lo que cargues queda en ese día.';
   if (proximaReunion) {
@@ -22,10 +22,10 @@ function consejo(ui, d, proximaReunion) {
   }
   const escritas = d.prioridades.filter((p) => p.texto.trim()), falta = escritas.find((p) => !p.hecha);
   if (!escritas.length) return '¿Qué tres cosas importan hoy?';
-  return falta ? `Lo que sigue: ${falta.texto}` : '¡Hiciste todas tus prioridades!';
+  return falta ? `Lo que sigue: ${falta.texto}` : 'Hiciste todas tus prioridades.';
 }
 
-const dato = (tinte, dibujo, nombre, valor, detalle) => html`<li class="dato tinte ${tinte}"><span class="burbuja">${icono(dibujo)}</span><span>${nombre}</span><b>${valor}</b><small>${detalle}</small></li>`;
+const dato = (tinte, nombre, valor, detalle) => html`<li class="dato tinte ${tinte}"><span>${nombre}</span><b>${valor}</b><small>${detalle}</small></li>`;
 
 function almanaque(datos, ui) {
   const base = ui.mes ?? ui.fecha;
@@ -56,7 +56,7 @@ const avisoHoy = (a) => html`<li class="fila">
 function rutinaDelDia(datos, f, cual, nombre) {
   const hechos = verDia(datos, f).rutinas[cual], pasos = datos.rutinas[cual], n = pasos.filter((p) => hechos.includes(p.id)).length;
   return html`<div><h3>${nombre}<small>${n} de ${pasos.length}</small></h3><div class="barra" aria-hidden="true"><i style="width:${pasos.length ? (n / pasos.length) * 100 : 0}%"></i></div>
-    <ul class="lista pastillas">${pasos.map((p) => html`<li class="fila">
+    <ul class="lista">${pasos.map((p) => html`<li class="fila">
     ${tilde(hechos.includes(p.id), p.texto, html`data-accion="rutina" data-cual="${cual}" data-id="${p.id}" data-fecha="${f}"`)}
     <span class="texto ${hechos.includes(p.id) ? 'hecha' : ''}">${p.texto}</span></li>`)}</ul></div>`;
 }
@@ -74,24 +74,23 @@ export function hoy(datos, ui) {
           <span class="fecha">${DIAS[diaSemana(f)]} ${numero(f)} de ${mes(f)}</span>
           <button type="button" class="redondo" data-accion="moverDia" data-dias="1" aria-label="Día siguiente">${icono('adelante')}</button>
           ${f !== ui.hoy && html`<button type="button" class="suave" data-accion="irHoy">Volver a hoy</button>`}</div>
-        <h1>${saludo(datos, ui)}</h1></div>
-      <div class="consejo">${perro}<p>${consejo(ui, d, partes.enCurso[0] ?? que)}</p></div></header>
+        <h1>${saludo(datos, ui)}</h1><p>${consejo(ui, d, partes.enCurso[0] ?? que)}</p></div></header>
     ${faltaCopia && html`<p class="recado">${copia ? 'Pasaron más de dos semanas desde tu última copia.' : 'Todavía no guardaste ninguna copia de tus datos.'}
       <button type="button" class="suave" data-accion="exportar">Guardar una copia</button></p>`}
     <ul class="datos">
-      ${dato('a1', 'semana', 'Reuniones', reuniones.length, que ? `Próxima ${que.hora}` : partes.enCurso.length ? 'En curso' : reuniones.length ? 'Ya terminaron' : 'Día libre')}
-      ${dato('a2', 'estrella', 'Prioridades', `${escritas.filter((p) => p.hecha).length}/${escritas.length || 3}`, escritas.length ? 'hechas' : 'Sin elegir')}
-      ${dato('a3', 'reloj', 'Horas', `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`, total >= meta ? 'Meta cumplida' : `Faltan ${duracion(meta - total)}`)}
-      ${dato('a4', 'avisos', 'Avisos', pendientes.length, pendientes[0] ? pendientes[0].titulo : 'Nada cerca')}
+      ${dato('a1', 'Reuniones', reuniones.length, que ? `Próxima ${que.hora}` : partes.enCurso.length ? 'En curso' : reuniones.length ? 'Ya terminaron' : 'Día libre')}
+      ${dato('a2', 'Prioridades', `${escritas.filter((p) => p.hecha).length}/${escritas.length || 3}`, escritas.length ? 'hechas' : 'Sin elegir')}
+      ${dato('a3', 'Horas', `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`, total >= meta ? 'Meta cumplida' : `Faltan ${duracion(meta - total)}`)}
+      ${dato('a4', 'Avisos', pendientes.length, pendientes[0] ? pendientes[0].titulo : 'Nada cerca')}
     </ul>
     <div class="par">
-      <section class="tarjeta tinte a1"><h2>Prioridades</h2>
-        <ol class="lista pastillas prioridades">${d.prioridades.map((p, i) => html`<li class="fila">
+      <section class="tarjeta"><h2>Prioridades</h2>
+        <ol class="lista prioridades">${d.prioridades.map((p, i) => html`<li class="fila">
           ${tilde(p.hecha, `Prioridad ${i + 1} hecha`, html`data-accion="prioridad" data-i="${i}"`)}
           <textarea rows="1" class="alto ${p.hecha ? 'hecha' : ''}" data-campo="prioridad" data-i="${i}" aria-label="Prioridad ${i + 1}" placeholder="${['Lo más importante', 'Lo segundo', 'Lo tercero'][i]}" enterkeyhint="done">${p.texto}</textarea></li>`)}</ol>
         ${!escritas.length && ayer.length > 0 && html`<button type="button" class="suave" data-accion="traerAyer">Traer ${ayer.length === 1 ? 'la que quedó' : `las ${ayer.length} que quedaron`} del día anterior</button>`}
         <h2>Avisos</h2>
-        ${avisos.length ? html`<ul class="lista pastillas">${avisos.map(avisoHoy)}</ul>` : html`<p class="vacio">Nada para hoy ni para los próximos días.</p>`}
+        ${avisos.length ? html`<ul class="lista">${avisos.map(avisoHoy)}</ul>` : html`<p class="vacio">Nada para hoy ni para los próximos días.</p>`}
       </section>
       <section class="tarjeta"><div class="cabeza"><h2>Horas</h2>
           <button type="button" class="redondo lleno" data-accion="ficha" data-ficha="horas" aria-label="Cargar horas">${icono('mas')}</button></div>
@@ -101,6 +100,6 @@ export function hoy(datos, ui) {
           <button type="button" class="pasada" aria-pressed="${h.pasada ? 'true' : 'false'}" data-accion="pasada" data-id="${h.id}"><span>${h.pasada ? 'Pasada' : 'Sin pasar'}</span></button></li>`)}</ul>`}
       </section>
     </div>
-    <section class="tarjeta tinte a2"><h2>Rutinas</h2><div class="par">${rutinaDelDia(datos, f, 'manana', 'Mañana')}${rutinaDelDia(datos, f, 'fin', 'Fin de jornada')}</div></section>
+    <section class="tarjeta"><h2>Rutinas</h2><div class="par">${rutinaDelDia(datos, f, 'manana', 'Mañana')}${rutinaDelDia(datos, f, 'fin', 'Fin de jornada')}</div></section>
   </div><aside>${almanaque(datos, ui)}${agenda(datos, ui, reuniones, partes)}</aside></div>`;
 }

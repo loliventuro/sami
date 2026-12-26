@@ -3,7 +3,7 @@ import { esFecha, esHora } from './fechas.js';
 
 export const CLAVE = 'sami.datos';
 export const CLAVE_ROTA = 'sami.datos.ilegibles';
-export const TAPAS = ['lila', 'rosa', 'menta', 'cielo', 'manteca'];
+export const TAPAS = ['ciruela', 'grafito', 'salvia', 'tinta', 'arcilla'];
 export const MOMENTOS = ['manana', 'reunion', 'fin'];
 export const TIPOS_AVISO = ['cumple', 'vacuna', 'ejercicio', 'otro'];
 
@@ -15,7 +15,7 @@ const paso = (id, texto) => ({ id, texto });
 export function inicial() {
   return {
     version: 1,
-    ajustes: { nombre: '', tapa: 'lila', meta: 480, ultimaCopia: null },
+    ajustes: { nombre: '', tapa: 'ciruela', meta: 480, ultimaCopia: null },
     areas: ['Trabajo', 'Desarrollo', 'Proyectos propios', 'Personal'].map((nombre, i) => ({ id: `a${i + 1}`, nombre })),
     dias: {},
     semanas: {},
@@ -66,7 +66,7 @@ export function normalizar(crudo) {
     version: 1,
     ajustes: {
       nombre: txt(aj.nombre),
-      tapa: TAPAS.includes(aj.tapa) ? aj.tapa : 'lila',
+      tapa: TAPAS.includes(aj.tapa) ? aj.tapa : 'ciruela',
       meta: ent(aj.meta, 15, 1440, 480),
       ultimaCopia: esFecha(aj.ultimaCopia) ? aj.ultimaCopia : null,
     },

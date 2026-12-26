@@ -12,9 +12,9 @@ export function areas(datos, ui) {
         <button type="button" class="texto ${t.hecha ? 'hecha' : ''}" data-accion="ficha" data-ficha="tarea" data-id="${t.id}"><span>${t.texto}</span></button></li>`;
       return html`<section class="tarjeta tinte ${a.id}"><h2>${a.nombre}</h2>
         <p class="vacio">${pend.length === 0 ? 'Sin tareas pendientes' : pend.length === 1 ? '1 tarea pendiente' : `${pend.length} tareas pendientes`}${min > 0 && `, ${duracion(min)} esta semana`}</p>
-        <ul class="lista pastillas">${pend.map(fila)}</ul>
+        <ul class="lista">${pend.map(fila)}</ul>
         <form class="renglon" data-form="tareaNueva" data-area="${a.id}"><input name="texto" aria-label="Tarea nueva en ${a.nombre}" placeholder="Escribir una tarea" enterkeyhint="done" autocomplete="off"><button class="suave">Agregar</button></form>
-        ${hechas.length > 0 && html`<details ${ui.abiertas.has(a.id) && html`open`} data-area="${a.id}"><summary>${hechas.length === 1 ? '1 hecha' : `${hechas.length} hechas`}</summary><ul class="lista pastillas">${hechas.map(fila)}</ul></details>`}
+        ${hechas.length > 0 && html`<details ${ui.abiertas.has(a.id) && html`open`} data-area="${a.id}"><summary>${hechas.length === 1 ? '1 hecha' : `${hechas.length} hechas`}</summary><ul class="lista">${hechas.map(fila)}</ul></details>`}
       </section>`;
     })}</div>`;
 }

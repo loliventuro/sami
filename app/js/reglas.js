@@ -14,6 +14,24 @@ export function partir(reuniones, ahora) {
   return { terminadas: reuniones.filter((r) => fin(r) <= ahora), enCurso: reuniones.filter((r) => ini(r) <= ahora && fin(r) > ahora), siguen: reuniones.filter((r) => ini(r) > ahora) };
 }
 
+/** Ubica las reuniones de un día en columnas para que dos a la misma hora no se tapen. */
+export function ubicar(reuniones) {
+  let grupo = [], finales = [];
+  return reuniones.map((r) => {
+    const ini = aMinutos(r.hora), fin = Math.max(ini + 60, Math.min(1440, ini + r.dur)); // menos de una hora no se puede tocar con el dedo
+    if (finales.every((f) => f <= ini)) { grupo = []; finales = []; } // nada en curso: vuelve a usar todo el ancho
+    let carril = finales.findIndex((f) => f <= ini);
+    if (carril < 0) carril = finales.length;
+    finales[carril] = fin;
+    const b = { ...r, ini, fin, carril };
+    grupo.push(b);
+    for (const x of grupo) x.carriles = finales.length;
+    return b;
+  });
+}
+/** Qué horas mostrar: de 8 a 20, o más si hay algo antes o después. */
+export const horario = (bloques) => [Math.min(8, ...bloques.map((b) => Math.floor(b.ini / 60))), Math.max(20, ...bloques.map((b) => Math.ceil(b.fin / 60)))];
+
 function enAnio(fecha, anio) {
   const bisiesto = new Date(Date.UTC(anio, 1, 29)).getUTCMonth() === 1;
   const md = fecha.slice(5);
