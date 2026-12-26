@@ -5,7 +5,7 @@ repository is public.
 
 - **Live** since 2026-12-25 at https://loliventuro.github.io/sami/app/ (GitHub
   Pages, `main`, root). **Every push to `main` publishes**, in a minute or two.
-- **Version 0.4.0.** Stage 1 of plan 001 is built; stage 2 (changes after real
+- **Version 0.5.0.** Stage 1 of plan 001 is built; stage 2 (changes after real
   use) is open.
 - **The look, decided by the owner:** glassy (*Vidrio*) by default, the sober one
   (*Liso*) in *Ajustes*. Muted pastels and a coloured background in every
@@ -32,8 +32,9 @@ repository is public.
   slipping, where to start; (2) an AI chat **inside** Sami that can also change
   the planner after a yes. The owner chose it knowing it is paid per use, needs
   internet and sends out what is needed to answer. Part 1 is `specs/002`,
-  version 0.5.0: built and tested on the Mac on 2026-12-26, not published; the
-  owner sees it first, then tries it on the iPad. Part 2 has no spec yet. The
+  version 0.5.0: published on 2026-12-26 with the owner's yes. **Still to do:**
+  the owner updates on the iPad, checks that what they had is there, and uses it
+  one morning and one evening. Part 2 has no spec yet. The
   chat's spec must settle product principles 1 and 3 in `AGENTS.md` and the
   policy in `app/index.html`, which today forbid it. References: four reels of
   life dashboards (habits, money, goals, trips), none of those requested yet.
