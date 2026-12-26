@@ -4,7 +4,7 @@ import { esFecha, esHora } from './fechas.js';
 export const CLAVE = 'sami.datos';
 export const CLAVE_ROTA = 'sami.datos.ilegibles';
 export const TAPAS = ['lila', 'perla', 'salvia', 'cielo', 'durazno'];
-export const ACABADOS = ['liso', 'vidrio'];
+export const ACABADOS = ['vidrio', 'liso'];
 export const MOMENTOS = ['manana', 'reunion', 'fin'];
 export const TIPOS_AVISO = ['cumple', 'vacuna', 'ejercicio', 'otro'];
 
@@ -16,7 +16,7 @@ const paso = (id, texto) => ({ id, texto });
 export function inicial() {
   return {
     version: 1,
-    ajustes: { nombre: '', tapa: 'lila', acabado: 'liso', luz: 'plena', meta: 480, ultimaCopia: null },
+    ajustes: { nombre: '', tapa: 'lila', acabado: 'vidrio', luz: 'plena', meta: 480, ultimaCopia: null },
     areas: ['Trabajo', 'Desarrollo', 'Proyectos propios', 'Personal'].map((nombre, i) => ({ id: `a${i + 1}`, nombre })),
     dias: {},
     semanas: {},
@@ -68,7 +68,7 @@ export function normalizar(crudo) {
     ajustes: {
       nombre: txt(aj.nombre),
       tapa: TAPAS.includes(aj.tapa) ? aj.tapa : 'lila',
-      acabado: ACABADOS.includes(aj.acabado) ? aj.acabado : 'liso',
+      acabado: ACABADOS.includes(aj.acabado) ? aj.acabado : 'vidrio',
       luz: aj.luz === 'tenue' ? 'tenue' : 'plena',
       meta: ent(aj.meta, 15, 1440, 480),
       ultimaCopia: esFecha(aj.ultimaCopia) ? aj.ultimaCopia : null,

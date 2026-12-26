@@ -16,9 +16,9 @@ the right. The owner then asked for something **not so childish**, with two
 references: a calendar app (white, hairlines, black, pastels only on events, a
 week with hours) and a dashboard with a dark sidebar and muted tones. So: no
 illustrations, no candy colours, no bubbly shapes. Rejected before: a cloth-bound
-notebook, and a soft pastel version with a dog. The owner approved the sober look
-and also likes a **glassy** one (translucent cards over blurred colour): it is a
-second finish in *Ajustes*, same layout, until the owner picks. Small cute details
+notebook, and a soft pastel version with a dog. The owner approved the sober look,
+then picked the **glassy** one (translucent cards over blurred colour) as the
+default, 2026-12-25. The sober one stays in *Ajustes* as Liso, same layout. Small cute details
 may come later, on request. **Colours are pastel, never strong** (the owner,
 2026-12-26): a pastel fills and carries dark text on top.
 **The background is always coloured, never white**, in every finish: no pure white

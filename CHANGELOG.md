@@ -4,7 +4,7 @@ Qué cambió en cada versión, contado para quien usa Sami.
 
 ## 0.4.0
 
-- Un segundo acabado para elegir en Ajustes: Vidrio, con tarjetas translúcidas sobre luces de color. El de siempre se llama Liso.
+- Sami estrena estilo: Vidrio, con tarjetas translúcidas sobre luces de color. El anterior se llama Liso y sigue disponible en Ajustes.
 - Colores más suaves: pasteles apagados, y el fondo toma el color que elijas (Lila, Perla, Salvia, Cielo o Durazno). Ya no hay blanco puro, negro puro ni nada que se mueva solo.
 - Un botón Tenue en la barra baja la luz de toda la pantalla con un toque. Con otro toque vuelve.
 
