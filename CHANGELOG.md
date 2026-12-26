@@ -4,6 +4,7 @@ Qué cambió en cada versión, contado para quien usa Sami.
 
 ## 0.5.0
 
+- Hoy te recibe con un resumen: tus reuniones y el próximo hueco libre, por dónde conviene empezar y qué se te está pasando. Cambia solo a lo largo del día.
 - Las tareas pueden tener fecha: tocá una tarea y elegí para cuándo es. Ese día aparece en Hoy, y también la ves en Semana. Las que ya tenías quedan igual, sin fecha.
 
 ## 0.4.0

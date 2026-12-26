@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as R from '../app/js/reglas.js';
 import { inicial } from '../app/js/datos.js';
+import { frase } from '../app/js/vistas/resumen.js';
 
 const HOY = '2026-03-11', AYER = '2026-03-10', MANANA = '2026-03-12';
 const tarea = (id, fecha, hecha = false) => ({ id, texto: id, area: 'a1', hecha, fecha });
@@ -56,4 +57,14 @@ test('lo que quedó no repite lo que ya está en mañana', () => {
   const d = con({ tareas: [tarea('hoy', HOY), tarea('lista', HOY, true)], dias: conPrioridades({ [HOY]: ['Uno', 'Dos ', '*Tres'], [MANANA]: [' Dos'] }) });
   const q = R.quedo(d, HOY);
   assert.deepEqual([q.prioridades, q.tareas.map((t) => t.id)], [['Uno'], ['hoy']]);
+});
+test('las reuniones se cuentan en una frase', () => {
+  const dos = [reunion('10:00', 60), reunion('15:00', 30)], decir = (rs, ahora) => frase(R.panorama(rs, ahora), ahora);
+  assert.equal(decir([], 540), 'No tenés reuniones hoy.');
+  assert.equal(decir(dos, 960), 'Ya terminaron tus reuniones de hoy.');
+  assert.equal(decir(dos, 480), 'Tenés 2 reuniones. La primera es a las 10:00. Después te queda libre de 11:00 a 15:00.');
+  assert.equal(decir([dos[0]], 480), 'Tenés una reunión, a las 10:00. Después te queda libre el resto del día.');
+  assert.equal(decir(dos, 580), 'En 20 min tenés “Equipo”. Después te queda libre de 11:00 a 15:00.');
+  assert.equal(decir(dos, 630), 'Estás en “Equipo” hasta las 11:00. Después te queda libre de 11:00 a 15:00.');
+  assert.equal(decir(dos, 700), 'Estás libre hasta las 15:00, cuando tenés “Equipo”. Después te queda libre el resto del día.');
 });

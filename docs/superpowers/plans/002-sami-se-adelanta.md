@@ -69,7 +69,7 @@ another day and undated returns only that day's, undone first.
   - *Hoy*, any day being viewed: a *Tareas* list between *Prioridades* and *Avisos*,
     only if that day has any. Tick, and tapping the text opens the form. The month
     marks days with undone tasks.
-  - *Semana*: the day's tasks in the row above the hours, with the `tilde` icon, struck when done.
+  - *Semana*: the day's tasks in the row above the hours, with the *Áreas* icon (a tick would read as done), struck when done.
 - [ ] **Step 6:** `npm run version && npm test` → all pass. Guide and changelog. Commit
   `feat: let a task have a date`.
 
@@ -128,7 +128,7 @@ Test `pruebas/adelanto.test.js`, `pruebas/pantalla.mjs`.
 | only one, ahead | `Tenés una reunión, a las 10:00. Después te queda libre el resto del día.` |
 | next within 60 min | `En 20 min tenés “Equipo”.` + the free stretch |
 | one going on | `Estás en “Equipo” hasta las 11:00.` + the free stretch |
-| some past, next later | `Estás libre hasta las 15:00, que tenés “Equipo”.` + the free stretch |
+| some past, next later | `Estás libre hasta las 15:00, cuando tenés “Equipo”.` + the free stretch |
 
 - [ ] **Step 2:** `npm test` → fail. Implement `frase`. → pass.
 - [ ] **Step 3: draw.** Under the greeting: the sentence, then **Empezá por** (tick, text
@@ -139,7 +139,7 @@ Test `pruebas/adelanto.test.js`, `pruebas/pantalla.mjs`.
   - Slipping task: *Hacerla hoy* (action `tareaHoy`, sets today) and *Cambiar fecha*
     (opens its form). Reminder: tapping opens it. Hours: `Te quedaron 3 h sin pasar al
     sistema.` and *Ver*, which opens the oldest day.
-  - Three rows at most, then `Y N más`, which opens *Áreas*.
+  - Three rows at most, then `Y N más`, which opens *Áreas* (*Avisos* if only reminders are left). The hours row always shows.
   - No slipping items: the heading is not drawn.
 - [ ] **Step 4: keep it fresh.** Leaving a priority redraws, **only if no field has the
   focus**: redrawing while typing closes the iPad keyboard.
@@ -155,8 +155,8 @@ Test `pruebas/adelanto.test.js`, `pruebas/pantalla.mjs`.
 **Files:** Modify `app/js/datos.js`, `app.js`, `vistas/resumen.js`, guide, changelog.
 Test `pruebas/adelanto.test.js`, `pruebas/pantalla.mjs`.
 
-**Interfaces — consumes** `quedo`. **Produces** `pasarAManana(datos, hoy)` in
-`datos.js`: changes `datos` and returns how many priorities did not fit.
+**Interfaces — consumes** `quedo`. **Produces** `pasarAManana(datos, pendiente, manana)` in
+`datos.js`, `pendiente` being what `quedo` returned: changes `datos` and returns how many priorities did not fit.
 
 - [ ] **Step 1: failing tests.** Two undone priorities and a task due today, tomorrow with
   one written: both go into the empty places, the task gets tomorrow's date, returns 0,

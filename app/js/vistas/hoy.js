@@ -3,6 +3,7 @@ import { anillo } from '../dibujos.js';
 import { DIAS, aHora, aMinutos, cuanFalta, diaSemana, distancia, duracion, mes, mesEntero, numero, sumar } from '../fechas.js';
 import { avisosPara, cae, horasDe, partir, porArea, reunionesDe, sumaMin, tareasDe } from '../reglas.js';
 import { verDia } from '../datos.js';
+import { resumen } from './resumen.js';
 
 function saludo(datos, ui) {
   const n = datos.ajustes.nombre.trim();
@@ -10,19 +11,6 @@ function saludo(datos, ui) {
   const h = ui.ahora / 60;
   const s = h < 6 ? 'Buenas noches' : h < 13 ? 'Buen día' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
   return n ? `${s}, ${n}` : s;
-}
-
-/** El renglón bajo el saludo: siempre algo que sirve para decidir qué hacer ahora. */
-function consejo(ui, d, proximaReunion) {
-  if (ui.fecha !== ui.hoy) return 'Estás mirando otro día. Lo que cargues queda en ese día.';
-  if (proximaReunion) {
-    const falta = aMinutos(proximaReunion.hora) - ui.ahora;
-    if (falta <= 0) return `Estás en “${proximaReunion.titulo}”.`;
-    if (falta <= 60) return `En ${duracion(falta)} tenés “${proximaReunion.titulo}”.`;
-  }
-  const escritas = d.prioridades.filter((p) => p.texto.trim()), falta = escritas.find((p) => !p.hecha);
-  if (!escritas.length) return '¿Qué tres cosas importan hoy?';
-  return falta ? `Lo que sigue: ${falta.texto}` : 'Hiciste todas tus prioridades.';
 }
 
 const dato = (tinte, nombre, valor, detalle) => html`<li class="dato tinte ${tinte}"><span>${nombre}</span><b>${valor}</b><small>${detalle}</small></li>`;
@@ -78,7 +66,7 @@ export function hoy(datos, ui) {
           <span class="fecha">${DIAS[diaSemana(f)]} ${numero(f)} de ${mes(f)}</span>
           <button type="button" class="redondo" data-accion="moverDia" data-dias="1" aria-label="Día siguiente">${icono('adelante')}</button>
           ${f !== ui.hoy && html`<button type="button" class="suave" data-accion="irHoy">Volver a hoy</button>`}</div>
-        <h1>${saludo(datos, ui)}</h1><p>${consejo(ui, d, partes.enCurso[0] ?? que)}</p></div></header>
+        <h1>${saludo(datos, ui)}</h1>${f === ui.hoy ? resumen(datos, ui) : html`<p>Estás mirando otro día. Lo que cargues queda en ese día.</p>`}</div></header>
     ${faltaCopia && html`<p class="recado">${copia ? 'Pasaron más de dos semanas desde tu última copia.' : 'Todavía no guardaste ninguna copia de tus datos.'}
       <button type="button" class="suave" data-accion="exportar">Guardar una copia</button></p>`}
     <ul class="datos">

@@ -8,7 +8,7 @@ function grilla(datos, ui, fechas) {
   const hay = fechas.some((f) => datos.avisos.some((a) => cae(a, f)) || tareasDe(datos, f).length);
   const ahora = fechas.includes(ui.hoy) && ui.ahora >= desde * 60 && ui.ahora < hasta * 60;
   return html`<div class="tarjeta grilla"><div class="cabezas"><span></span>${fechas.map((f, i) => html`<button type="button" class="${f === ui.hoy ? 'es-hoy' : ''}" data-accion="abrirDia" data-fecha="${f}" aria-label="Abrir ${DIAS[i]} ${numero(f)}">${DIAS[i].slice(0, 3)}<b>${numero(f)}</b></button>`)}</div>
-    ${hay && html`<div class="todo-el-dia"><span></span>${fechas.map((f) => html`<div>${datos.avisos.filter((a) => cae(a, f)).map((a) => html`<span>${icono(a.tipo)}${a.titulo}</span>`)}${tareasDe(datos, f).map((t) => html`<span class="${t.hecha ? 'hecha' : ''}">${icono('tilde')}${t.texto}</span>`)}</div>`)}</div>`}
+    ${hay && html`<div class="todo-el-dia"><span></span>${fechas.map((f) => html`<div>${datos.avisos.filter((a) => cae(a, f)).map((a) => html`<span>${icono(a.tipo)}${a.titulo}</span>`)}${tareasDe(datos, f).map((t) => html`<span class="${t.hecha ? 'hecha' : ''}">${icono('areas')}${t.texto}</span>`)}</div>`)}</div>`}
     <div class="horario"><div class="eje">${horas.map((h) => html`<time>${h}:00</time>`)}</div>${fechas.map((f, i) => html`<div class="dia ${f === ui.hoy ? 'es-hoy' : ''}">
       ${horas.map((h) => html`<button type="button" class="hueco" data-accion="ficha" data-ficha="reunion" data-fecha="${f}" data-hora="${aHora(h * 60)}" aria-label="Agregar reunión el ${DIAS[i]} a las ${h}"></button>`)}
       ${dias[i].map((b) => html`<button type="button" class="cita ${b.area}" data-accion="ficha" data-ficha="reunion" data-id="${b.id}"

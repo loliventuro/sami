@@ -191,6 +191,35 @@ await boton('Día siguiente').tap();
 await boton('Traer la que quedó del día anterior').tap();
 assert.equal(await p.getByLabel('Prioridad 1', { exact: true }).inputValue(), 'Responder a <b>todos</b>');
 
+// Sami se adelanta: por dónde empezar, lo atrasado, y cambia solo con el reloj
+await p.evaluate(() => {
+  const d = JSON.parse(localStorage.getItem('sami.datos'));
+  d.tareas = ['Pedir turno', 'Pagar la cuota', 'Llamar al <b>plomero</b>', 'Devolver el libro', 'Renovar el carnet'].map((texto, i) => ({ id: `t${i}`, texto, area: 'a4', hecha: false, fecha: `2026-03-0${i + 3}` }));
+  d.horas.push({ id: 'vieja', fecha: '2026-03-10', min: 180, area: 'a1', detalle: '', pasada: false });
+  localStorage.setItem('sami.datos', JSON.stringify(d));
+});
+await p.reload();
+const caja = p.locator('.resumen');
+await caja.locator('.principal', { hasText: 'Pedir turno' }).waitFor();
+assert.equal(await caja.locator('.pasa').count(), 3);
+await caja.getByText('Te quedaron 3 h sin pasar al sistema.').waitFor();
+await foto('adelanto');
+await boton('Tenue').tap(); await foto('adelanto-tenue'); await boton('Más luz').tap();
+await boton('Y 2 más').tap();
+await p.getByRole('heading', { name: 'Áreas' }).waitFor();
+await seccion('Hoy');
+await boton('Hacerla hoy: Pagar la cuota').tap();
+await boton('Y 1 más').waitFor();
+await boton('Cambiar fecha: Llamar al <b>plomero</b>').tap();
+await boton('Sin fecha').tap();
+await guardarFicha();
+assert.equal(await boton('Y 1 más').count(), 0);
+await caja.getByRole('checkbox', { name: 'Hecha: Pedir turno' }).tap();
+await caja.locator('.principal', { hasText: 'Devolver el libro' }).waitFor();
+await boton('Ver las horas sin pasar').tap();
+await p.getByText('martes 10 de marzo').waitFor();
+await boton('Volver a hoy').tap();
+
 // Datos ilegibles: se avisa y se apartan
 await p.evaluate(() => localStorage.setItem('sami.datos', '{roto'));
 await p.reload();

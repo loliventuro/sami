@@ -79,7 +79,10 @@ input::placeholder, textarea::placeholder { color: var(--gris); opacity: 1; }
 aside { display: grid; gap: 16px; }
 .pasar { display: flex; gap: 8px; align-items: center; }
 .saludo h1 { margin: 18px 0 4px; overflow-wrap: anywhere; }
-.saludo p { font-size: 18px; color: var(--gris); overflow-wrap: anywhere; }
+.saludo > div > p { font-size: 18px; color: var(--gris); overflow-wrap: anywhere; }
+.resumen { display: grid; gap: 18px; margin-top: 16px; } .resumen > * { margin: 0; min-width: 0; } .resumen .lista { margin-top: 4px; }
+.principal .texto > span { font-size: 19px; font-weight: 600; }
+.pasa { flex-wrap: wrap; padding: 6px 0; } .pasa .texto { flex-basis: 150px; } .opciones { display: flex; gap: 8px; flex-wrap: wrap; }
 .fecha { font-weight: 600; white-space: nowrap; padding: 0 4px; } .fecha::first-letter { text-transform: uppercase; }
 .recado { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--suave); padding: 8px 8px 8px 18px; border-radius: 16px; font-weight: 550; }
 .datos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }

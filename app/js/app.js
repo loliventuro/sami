@@ -51,6 +51,7 @@ function dibujar() {
   hoja.querySelectorAll('.crece, .alto').forEach(crecer);
   if (clave && clave !== '{}') [...hoja.querySelectorAll('button,input,textarea')].find((e) => JSON.stringify(e.dataset) === clave)?.focus({ preventScroll: true });
 }
+const escribiendo = () => hoja.querySelector('input:focus, textarea:focus');
 function ir(vista) { ui.vista = vista; dibujar(); hoja.scrollTop = 0; }
 function crecer(t) { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; }
 
@@ -117,6 +118,7 @@ const acciones = {
   borrarPaso: (d) => cambiar(() => { datos.rutinas[d.cual] = datos.rutinas[d.cual].filter((p) => p.id !== d.id); }, { borrado: 'Paso borrado.' }),
   pasada: (d) => cambiar(() => { const h = de('horas', d.id); h.pasada = !h.pasada; }),
   tarea: (d) => cambiar(() => { const t = de('tareas', d.id); t.hecha = !t.hecha; }),
+  tareaHoy: (d) => cambiar(() => { de('tareas', d.id).fecha = ui.hoy; }),
   avisoHecho: (d) => cambiar(() => alternar(de('avisos', d.id).hechos, d.fecha)),
   borrarReunion: (d) => { ficha.close(); cambiar(() => { quitar('reuniones', d.id); }, { borrado: 'Reunión borrada. Sus notas quedan en Notas.' }); },
   borrarHoras: (d) => { ficha.close(); cambiar(() => quitar('horas', d.id), { borrado: 'Horas borradas.' }); },
@@ -179,6 +181,8 @@ const alSalir = {
   paso: (d, v) => { if (!v.trim()) acciones.borrarPaso(d); },
   area: (d, v) => { if (!v.trim()) cambiar(() => { datos.areas.find((a) => a.id === d.id).nombre = `Área ${d.id.slice(1)}`; }); },
   notaTitulo: () => dibujar(),
+  // El resumen se pone al día, salvo que se siga escribiendo: redibujar cierra el teclado del iPad.
+  prioridad: () => { if (!escribiendo()) dibujar(); },
 };
 const cambios = {
   meta: (v) => cambiar(() => { datos.ajustes.meta = Number(v); }),
@@ -281,7 +285,7 @@ function marcarHora() {
     return dibujar();
   }
   // Sólo si nadie está escribiendo: redibujar cortaría lo que se está tipeando.
-  if (['hoy', 'semana'].includes(ui.vista) && !hoja.querySelector('input:focus, textarea:focus')) dibujar();
+  if (['hoy', 'semana'].includes(ui.vista) && !escribiendo()) dibujar();
 }
 setInterval(marcarHora, 60000);
 const medir = () => hoja.querySelectorAll('.crece, .alto').forEach(crecer);
