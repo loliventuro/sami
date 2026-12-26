@@ -16,7 +16,14 @@ the right. The owner then asked for something **not so childish**, with two
 references: a calendar app (white, hairlines, black, pastels only on events, a
 week with hours) and a dashboard with a dark sidebar and muted tones. So: no
 illustrations, no candy colours, no bubbly shapes. Rejected before: a cloth-bound
-notebook, and a soft pastel version with a dog.
+notebook, and a soft pastel version with a dog. The owner approved the sober look
+and also likes a **glassy** one (translucent cards over blurred colour): it is a
+second finish in *Ajustes*, same layout, until the owner picks. Small cute details
+may come later, on request. **Colours are pastel, never strong** (the owner,
+2026-12-26): a pastel fills and carries dark text on top.
+**The background is always coloured, never white**, in every finish: no pure white
+or black, no animation or blinking, small text at 4.5:1 or better. A *Tenue* button
+in the sidebar dims the whole screen in one tap.
 
 ## What enters
 
@@ -35,7 +42,7 @@ notebook, and a soft pastel version with a dog.
 - **Notas** — tied to a meeting or loose. A next step can become a task.
 - **Avisos** — birthdays, the dogs' vaccines, exercise, others. Once, yearly or on
   chosen weekdays, with days of advance notice.
-- **Ajustes** — name, one of five colours, area names, daily goal, backups.
+- **Ajustes** — name, one of five colours, one of two finishes, area names, daily goal, backups.
 
 ## What does not
 

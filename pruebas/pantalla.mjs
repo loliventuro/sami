@@ -147,6 +147,11 @@ await p.getByText('Última copia').waitFor();
 const archivo = await baja.path(), antes = JSON.parse(await leer());
 await boton('Salvia').tap();
 await foto('ajustes');
+await boton('Vidrio').tap();
+for (const s of ['Hoy', 'Semana', 'Áreas', 'Notas', 'Ajustes']) { await seccion(s); await foto(`vidrio-${s}`); }
+await boton('Tenue').tap();
+for (const s of ['Hoy', 'Semana', 'Áreas', 'Ajustes']) { await seccion(s); await foto(`tenue-${s}`); }
+await boton('Más luz').tap();
 await p.evaluate(() => localStorage.clear());
 await p.reload();
 await seccion('Ajustes');

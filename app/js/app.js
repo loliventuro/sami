@@ -39,10 +39,15 @@ function cambiar(fn, { dibuja = true, borrado } = {}) {
 function dibujar() {
   const activo = document.activeElement, clave = hoja.contains(activo) ? JSON.stringify(activo.dataset) : null;
   document.documentElement.dataset.tapa = datos.ajustes.tapa;
-  $('#solapas').innerHTML = html`<span class="marca"><small>${datos.ajustes.nombre}</small>Sami</span>${Object.entries(VISTAS).map(([k, [n]]) => html`<button type="button" data-accion="ir" data-vista="${k}" ${k === ui.vista && html`aria-current="page"`}>${icono(k)}<span>${n}</span></button>`)}`;
+  document.documentElement.dataset.acabado = datos.ajustes.acabado;
+  document.documentElement.dataset.luz = datos.ajustes.luz;
+  const tenue = datos.ajustes.luz === 'tenue';
+  const solapas = Object.entries(VISTAS).map(([k, [n]]) => html`<button type="button" data-accion="ir" data-vista="${k}" ${k === ui.vista && html`aria-current="page"`}>${icono(k)}<span>${n}</span></button>`);
+  solapas.splice(-1, 0, html`<button type="button" data-accion="luz">${icono(tenue ? 'rutinas' : 'luna')}<span>${tenue ? 'Más luz' : 'Tenue'}</span></button>`);
+  $('#solapas').innerHTML = html`<span class="marca"><small>${datos.ajustes.nombre}</small>Sami</span>${solapas}`;
   hoja.className = `v-${ui.vista}`;
   hoja.innerHTML = VISTAS[ui.vista][1](datos, ui);
-  $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
+  $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--marco').trim();
   hoja.querySelectorAll('.crece, .alto').forEach(crecer);
   if (clave && clave !== '{}') [...hoja.querySelectorAll('button,input,textarea')].find((e) => JSON.stringify(e.dataset) === clave)?.focus({ preventScroll: true });
 }
@@ -142,6 +147,8 @@ const acciones = {
   borrarProximo: (d) => cambiar(() => { const n = de('notas', d.id); n.pasos = n.pasos.filter((p) => p.id !== d.paso); }, { borrado: 'Próximo paso borrado.' }),
   borrarNota: (d) => cambiar(() => quitar('notas', d.id), { borrado: 'Nota borrada.' }),
   tapa: (d) => cambiar(() => { datos.ajustes.tapa = d.tapa; }),
+  acabado: (d) => cambiar(() => { datos.ajustes.acabado = d.valor; }),
+  luz: () => cambiar(() => { datos.ajustes.luz = datos.ajustes.luz === 'tenue' ? 'plena' : 'tenue'; }),
   async alCalendario(d) {
     const a = de('avisos', d.id);
     if (await entregar(`${a.titulo.replace(/[^\p{L}\p{N} ]/gu, '').trim() || 'aviso'}.ics`, 'text/calendar', evento(a, ui.hoy))) {

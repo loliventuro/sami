@@ -10,4 +10,8 @@
 
 **Notas.** Para la nota de una reunión, tocá la reunión en Hoy y elegí **Tomar notas**. Los próximos pasos se pueden pasar a tareas.
 
+**Tenue.** Está en la barra, arriba de Ajustes. Oscurece toda la pantalla con un toque; Más luz la vuelve a como estaba.
+
+**Ajustes.** Tu nombre, el color, el acabado (Liso o Vidrio), los nombres de las áreas y cuántas horas querés cargar por día.
+
 Todo se guarda solo mientras escribís. Si borrás algo sin querer, tocá **Deshacer** en el mensaje de abajo.

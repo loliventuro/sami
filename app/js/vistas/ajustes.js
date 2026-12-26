@@ -1,14 +1,15 @@
 import { html } from '../html.js';
 import { corta, duracion } from '../fechas.js';
-import { TAPAS } from '../datos.js';
+import { ACABADOS, TAPAS } from '../datos.js';
 
-const COLOR = { ciruela: 'Ciruela', grafito: 'Grafito', salvia: 'Salvia', tinta: 'Tinta', arcilla: 'Arcilla' };
+const COLOR = { lila: 'Lila', perla: 'Perla', salvia: 'Salvia', cielo: 'Cielo', durazno: 'Durazno' };
 export function ajustes(datos) {
   const a = datos.ajustes;
   return html`<header class="titulo"><h1>Ajustes</h1></header><div class="columnas">
     <section class="tarjeta"><h2>Tu planner</h2>
       <label class="campo">Tu nombre<input data-campo="nombre" value="${a.nombre}" placeholder="Para saludarte en Hoy" autocomplete="off"></label>
       <fieldset class="tapas"><legend>Color de Sami</legend>${TAPAS.map((t) => html`<button type="button" data-accion="tapa" data-tapa="${t}" aria-pressed="${t === a.tapa ? 'true' : 'false'}"><i></i>${COLOR[t]}</button>`)}</fieldset>
+      <fieldset class="acabados"><legend>Acabado</legend>${ACABADOS.map((x) => html`<button type="button" data-accion="acabado" data-valor="${x}" aria-pressed="${x === a.acabado ? 'true' : 'false'}">${{ liso: 'Liso', vidrio: 'Vidrio' }[x]}</button>`)}</fieldset>
       <label class="campo">Horas que querés cargar por día<select data-cambio="meta">${[...new Set([120, 180, 240, 300, 360, 420, 480, 540, 600, a.meta])].sort((x, y) => x - y).map((m) => html`<option value="${m}" ${m === a.meta && html`selected`}>${duracion(m)}</option>`)}</select></label>
       <h2>Nombres de las áreas</h2>
       ${datos.areas.map((x, i) => html`<label class="campo area"><i class="punto ${x.id}"></i><input data-campo="area" data-id="${x.id}" value="${x.nombre}" aria-label="Nombre del área ${i + 1}" autocomplete="off"></label>`)}

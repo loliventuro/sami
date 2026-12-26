@@ -2,6 +2,12 @@
 
 Qué cambió en cada versión, contado para quien usa Sami.
 
+## 0.4.0
+
+- Un segundo acabado para elegir en Ajustes: Vidrio, con tarjetas translúcidas sobre luces de color. El de siempre se llama Liso.
+- Colores más suaves: pasteles apagados, y el fondo toma el color que elijas (Lila, Perla, Salvia, Cielo o Durazno). Ya no hay blanco puro, negro puro ni nada que se mueva solo.
+- Un botón Tenue en la barra baja la luz de toda la pantalla con un toque. Con otro toque vuelve.
+
 ## 0.3.0
 
 - Diseño más sobrio: blanco, líneas finas, negro y colores apagados. Se fue el perro.
