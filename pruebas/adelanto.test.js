@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as R from '../app/js/reglas.js';
-import { inicial } from '../app/js/datos.js';
+import { inicial, pasarAManana } from '../app/js/datos.js';
 import { frase } from '../app/js/vistas/resumen.js';
 
 const HOY = '2026-03-11', AYER = '2026-03-10', MANANA = '2026-03-12';
@@ -67,4 +67,23 @@ test('las reuniones se cuentan en una frase', () => {
   assert.equal(decir(dos, 580), 'En 20 min tenés “Equipo”. Después te queda libre de 11:00 a 15:00.');
   assert.equal(decir(dos, 630), 'Estás en “Equipo” hasta las 11:00. Después te queda libre de 11:00 a 15:00.');
   assert.equal(decir(dos, 700), 'Estás libre hasta las 15:00, cuando tenés “Equipo”. Después te queda libre el resto del día.');
+});
+const pasar = (d) => pasarAManana(d, R.quedo(d, HOY), MANANA);
+const textos = (d, f) => d.dias[f].prioridades.map((p) => p.texto);
+test('lo que quedó pasa a los lugares libres de mañana, y hoy no se toca', () => {
+  const d = con({ tareas: [tarea('hoy', HOY)], dias: conPrioridades({ [HOY]: ['Uno', 'Dos', '*Tres'], [MANANA]: ['', 'Ya estaba'] }) });
+  assert.equal(pasar(d), 0);
+  assert.deepEqual([textos(d, MANANA), textos(d, HOY), d.tareas[0].fecha], [['Uno', 'Ya estaba', 'Dos'], ['Uno', 'Dos', 'Tres'], MANANA]);
+  assert.equal(pasar(d), 0);
+  assert.deepEqual(textos(d, MANANA), ['Uno', 'Ya estaba', 'Dos']);
+});
+test('si mañana está lleno, no se pisa nada y se dice cuántas no entraron', () => {
+  const d = con({ tareas: [tarea('hoy', HOY)], dias: conPrioridades({ [HOY]: ['Uno', 'Dos'], [MANANA]: ['A', 'B', 'C'] }) });
+  assert.equal(pasar(d), 2);
+  assert.deepEqual([textos(d, MANANA), d.tareas[0].fecha], [['A', 'B', 'C'], MANANA]);
+});
+test('un lugar de mañana sin texto pero tildado recibe la prioridad sin hacer', () => {
+  const d = con({ dias: conPrioridades({ [HOY]: ['Uno'], [MANANA]: ['*'] }) });
+  pasar(d);
+  assert.deepEqual(d.dias[MANANA].prioridades[0], { texto: 'Uno', hecha: false });
 });

@@ -220,6 +220,24 @@ await boton('Ver las horas sin pasar').tap();
 await p.getByText('martes 10 de marzo').waitFor();
 await boton('Volver a hoy').tap();
 
+// Sin tocar nada, a las 18 cambia al cierre; se pasa, se deshace y se vuelve a pasar
+assert.equal(await boton('Pasar a mañana').count(), 0);
+await p.clock.fastForward('08:00:00');
+await caja.getByText('Quedó sin hacer').waitFor();
+await foto('cierre');
+const previo = await leer();
+await boton('Pasar a mañana').tap();
+await p.getByText('Pasado a mañana.').waitFor();
+await caja.getByText('No quedó nada pendiente de hoy.').waitFor();
+await boton('Deshacer').tap();
+assert.equal(await leer(), previo);
+await boton('Pasar a mañana').tap();
+// Y a medianoche empieza otro día, con lo que se pasó
+await p.clock.fastForward('06:00:00');
+await caja.getByText('Empezá por').waitFor();
+await p.getByText('jueves 12 de marzo').waitFor();
+assert.equal(JSON.parse(await leer()).tareas.find((t) => t.id === 't1').fecha, '2026-03-12');
+
 // Datos ilegibles: se avisa y se apartan
 await p.evaluate(() => localStorage.setItem('sami.datos', '{roto'));
 await p.reload();

@@ -1,7 +1,7 @@
 import { html, icono } from './html.js';
-import { abrir, guardar, hacerCopia, leerCopia, nuevoId, tocarDia, verDia, CLAVE } from './datos.js';
+import { abrir, guardar, hacerCopia, leerCopia, nuevoId, pasarAManana, tocarDia, verDia, CLAVE } from './datos.js';
 import { esFecha, esHora, hoy as fechaDeHoy, lunesDe, minutosAhora, moverMes, sumar } from './fechas.js';
-import { firma } from './reglas.js';
+import { firma, quedo } from './reglas.js';
 import { evento } from './calendario.js';
 import { fichas } from './fichas.js';
 import { hoy } from './vistas/hoy.js';
@@ -119,6 +119,11 @@ const acciones = {
   pasada: (d) => cambiar(() => { const h = de('horas', d.id); h.pasada = !h.pasada; }),
   tarea: (d) => cambiar(() => { const t = de('tareas', d.id); t.hecha = !t.hecha; }),
   tareaHoy: (d) => cambiar(() => { de('tareas', d.id).fecha = ui.hoy; }),
+  pasarAManana: () => {
+    const prueba = structuredClone(datos), manana = sumar(ui.hoy, 1), sobran = pasarAManana(prueba, quedo(prueba, ui.hoy), manana);
+    const dice = sobran ? `Mañana ya tiene sus tres prioridades. ${sobran === 1 ? 'Quedó 1' : `Quedaron ${sobran}`} acá.` : 'Pasado a mañana.';
+    cambiar(() => { datos = prueba; }, { borrado: dice });
+  },
   avisoHecho: (d) => cambiar(() => alternar(de('avisos', d.id).hechos, d.fecha)),
   borrarReunion: (d) => { ficha.close(); cambiar(() => { quitar('reuniones', d.id); }, { borrado: 'Reunión borrada. Sus notas quedan en Notas.' }); },
   borrarHoras: (d) => { ficha.close(); cambiar(() => quitar('horas', d.id), { borrado: 'Horas borradas.' }); },

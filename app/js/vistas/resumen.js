@@ -1,7 +1,7 @@
 // Lo que Sami dice arriba de todo en Hoy. Sólo escribe lo que reglas.js deriva.
 import { html, tilde } from '../html.js';
 import { aHora, aMinutos, cuanFalta, duracion } from '../fechas.js';
-import { panorama, pasando, porDonde, reunionesDe } from '../reglas.js';
+import { momento, panorama, pasando, porDonde, quedo, reunionesDe } from '../reglas.js';
 import { verDia } from '../datos.js';
 
 const FILAS = 3;
@@ -31,6 +31,13 @@ function empezar(datos, ui, que) {
     : html`${tilde(false, `Hecha: ${que.texto}`, html`data-accion="prioridad" data-i="${que.i}"`)}<span class="texto"><span>${que.texto}</span><small>Es tu prioridad ${que.i + 1}</small></span>`}</div>`;
 }
 
+function cierre(datos, ui) {
+  const { prioridades, tareas } = quedo(datos, ui.hoy);
+  if (!prioridades.length && !tareas.length) return html`<h2>Cierre del día</h2><p class="vacio">No quedó nada pendiente de hoy.</p>`;
+  return html`<div class="cabeza"><h2>Quedó sin hacer</h2><button type="button" class="suave" data-accion="pasarAManana">Pasar a mañana</button></div>
+    <ul class="lista">${prioridades.map((t) => html`<li class="fila"><span class="texto">${t}</span></li>`)}${tareas.map((t) => html`<li class="fila"><button type="button" class="texto" data-accion="ficha" data-ficha="tarea" data-id="${t.id}">${t.texto}</button></li>`)}</ul>`;
+}
+
 const filas = {
   tarea: (x) => html`<li class="fila pasa">${tareaConMotivo(x)}<span class="opciones">
     <button type="button" class="suave" data-accion="tareaHoy" data-id="${x.id}" aria-label="Hacerla hoy: ${x.texto}">Hacerla hoy</button>
@@ -48,7 +55,7 @@ function atrasado(todo) {
 }
 
 export function resumen(datos, ui) {
-  const que = porDonde(datos, ui.hoy), todo = pasando(datos, ui.hoy).filter((x) => !(x.tipo === 'tarea' && x.id === que?.id));
+  const fin = momento(ui.ahora) === 'fin', que = fin ? null : porDonde(datos, ui.hoy), todo = pasando(datos, ui.hoy).filter((x) => !(x.tipo === 'tarea' && x.id === que?.id));
   return html`<p>${frase(panorama(reunionesDe(datos, ui.hoy), ui.ahora), ui.ahora)}</p>
-    <div class="tarjeta resumen"><div><h2>Empezá por</h2>${empezar(datos, ui, que)}</div>${todo.length > 0 && atrasado(todo)}</div>`;
+    <div class="tarjeta resumen"><div>${fin ? cierre(datos, ui) : html`<h2>Empezá por</h2>${empezar(datos, ui, que)}`}</div>${todo.length > 0 && atrasado(todo)}</div>`;
 }

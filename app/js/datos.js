@@ -136,3 +136,12 @@ export const diaVacio = () => ({
 export const verDia = (datos, f) => datos.dias[f] ?? diaVacio();
 /** El día para escribir; lo crea si falta. */
 export const tocarDia = (datos, f) => (datos.dias[f] ??= diaVacio());
+
+/** Pasa lo pendiente a mañana sin pisar lo que ya haya. Devuelve cuántas prioridades no entraron. */
+export function pasarAManana(datos, { prioridades, tareas }, manana) {
+  for (const t of tareas) t.fecha = manana;
+  if (!prioridades.length) return 0;
+  const libres = tocarDia(datos, manana).prioridades.filter((p) => !p.texto.trim());
+  prioridades.slice(0, libres.length).forEach((texto, i) => Object.assign(libres[i], { texto, hecha: false }));
+  return Math.max(0, prioridades.length - libres.length);
+}
