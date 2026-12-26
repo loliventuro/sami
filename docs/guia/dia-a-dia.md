@@ -6,6 +6,8 @@
 
 **Áreas.** Las tareas de cada parte de tu vida. Tocá una tarea para cambiarla, moverla de área o borrarla. Los nombres se cambian en Ajustes.
 
+Si una tarea es para un día, tocala y completá **Para cuándo**. Ese día aparece en Hoy y también la ves en Semana. **Sin fecha** se la saca. En Áreas van primero las que tienen fecha, y las que se pasaron quedan en otro color.
+
 **Rutinas.** Los pasos de la mañana, de cada reunión y del fin de jornada. Escribí encima para cambiarlos. Mañana y fin de jornada arrancan sin marcar cada día.
 
 **Notas.** Para la nota de una reunión, tocá la reunión en Hoy y elegí **Tomar notas**. Los próximos pasos se pueden pasar a tareas.

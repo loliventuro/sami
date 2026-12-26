@@ -13,7 +13,7 @@ function lleno() {
   d.semanas['2025-12-29'] = { foco: 'Descansar' };
   d.reuniones.push({ id: 'r', titulo: 'Equipo', fecha: '2026-01-01', hora: '10:00', dur: 30, area: 'a2' });
   d.horas.push({ id: 'h', fecha: '2026-01-01', min: 90, area: 'a1', detalle: 'x', pasada: true });
-  d.tareas.push({ id: 't', texto: 'Llamar', area: 'a3', hecha: true });
+  d.tareas.push({ id: 't', texto: 'Llamar', area: 'a3', hecha: true, fecha: '2026-01-02' });
   d.notas.push({ id: 'n', reunion: 'r', titulo: 'Equipo', fecha: '2026-01-01', cuerpo: 'a\nb', rutina: ['r1'], pasos: [{ id: 'p', texto: 'Llamar', tarea: 't' }] });
   d.avisos.push({ id: 'v', tipo: 'vacuna', titulo: 'Perra', fecha: '2026-02-01', hora: '08:30', repite: 'semanal', dias: [1], antes: 3, hechos: ['2026-02-01'], pasado: 'f' });
   d.rutinas.reunion = [];
@@ -42,6 +42,10 @@ test('datos incompletos o raros quedan utilizables', () => {
   assert.equal(d.reuniones.length, 1);
   assert.equal(d.reuniones[0].area, 'a4');
   assert.deepEqual([d.horas, d.avisos, d.dias], [[], [], {}]);
+});
+test('una tarea sin fecha, o con una que no existe, queda sin fecha', () => {
+  const d = normalizar({ tareas: [{ texto: 'a' }, { texto: 'b', fecha: '2026-02-31' }, { texto: 'c', fecha: '2026-02-28' }] });
+  assert.deepEqual(d.tareas.map((t) => t.fecha), [null, null, '2026-02-28']);
 });
 test('lo escrito nunca se vuelve código', () => {
   assert.equal(String(html`<p title="${'"x'}">${'<img onerror=1>'}</p>`), '<p title="&quot;x">&lt;img onerror=1&gt;</p>');

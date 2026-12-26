@@ -81,7 +81,7 @@ export function normalizar(crudo) {
       id: id(h.id), fecha: h.fecha, min: h.min, area: area(h.area), detalle: txt(h.detalle), pasada: h.pasada === true,
     })),
     tareas: lista(c.tareas).map(obj).filter((t) => txt(t.texto)).map((t) => ({
-      id: id(t.id), texto: t.texto, area: area(t.area), hecha: t.hecha === true,
+      id: id(t.id), texto: t.texto, area: area(t.area), hecha: t.hecha === true, fecha: esFecha(t.fecha) ? t.fecha : null,
     })),
     notas: lista(c.notas).map(obj).map((n) => ({
       id: id(n.id), reunion: txt(n.reunion) || null, titulo: txt(n.titulo), fecha: esFecha(n.fecha) ? n.fecha : '2026-01-01',

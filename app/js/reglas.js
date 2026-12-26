@@ -8,6 +8,9 @@ export const porArea = (datos, hs) =>
 export const reunionesDe = (datos, f) =>
   datos.reuniones.filter((r) => r.fecha === f).sort((a, b) => a.hora.localeCompare(b.hora));
 
+/** Las tareas para una fecha: primero las que faltan. */
+export const tareasDe = (datos, f) => datos.tareas.filter((t) => t.fecha === f).sort((a, b) => a.hecha - b.hecha);
+
 /** Separa las reuniones de un día según la hora. */
 export function partir(reuniones, ahora) {
   const ini = (r) => aMinutos(r.hora), fin = (r) => ini(r) + r.dur;

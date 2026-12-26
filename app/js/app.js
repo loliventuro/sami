@@ -100,6 +100,7 @@ const acciones = {
   callar,
   ficha: (d) => abrirFicha(d.ficha, d),
   cerrarFicha: () => ficha.close(),
+  sinFecha: () => { ficha.querySelector('[name=fecha]').value = ''; },
   moverDia: (d) => { ui.fecha = sumar(ui.fecha, Number(d.dias)); ui.mes = null; dibujar(); },
   irHoy: () => { ui.fecha = ui.hoy; ui.mes = null; dibujar(); },
   moverMes: (d) => { ui.mes = moverMes(ui.mes ?? ui.fecha, Number(d.meses)); dibujar(); },
@@ -210,7 +211,7 @@ const formularios = {
   },
   tarea(v, d) {
     if (!v.texto.trim()) return 'Escribí qué hay que hacer.';
-    guardarEn('tareas', d.id, { texto: v.texto.trim(), area: v.area });
+    guardarEn('tareas', d.id, { texto: v.texto.trim(), area: v.area, fecha: v.fecha || null });
   },
   aviso(v, d, form) {
     const dias = form.getAll('dias').map(Number), semanal = v.repite === 'semanal';
@@ -224,12 +225,12 @@ const formularios = {
   pasoATarea(v, d) {
     cambiar(() => {
       const p = de('notas', d.id).pasos.find((x) => x.id === d.paso), id = nuevoId();
-      datos.tareas.push({ id, texto: p.texto, area: v.area, hecha: false });
+      datos.tareas.push({ id, texto: p.texto, area: v.area, hecha: false, fecha: v.fecha || null });
       p.tarea = id;
     });
   },
   copia() { ui.nota = null; cambiar(() => { datos = copiaLeida; }, { borrado: 'Copia recuperada.' }); },
-  tareaNueva: (v, d) => renglon(v, (texto) => datos.tareas.push({ id: nuevoId(), texto, area: d.area, hecha: false })),
+  tareaNueva: (v, d) => renglon(v, (texto) => datos.tareas.push({ id: nuevoId(), texto, area: d.area, hecha: false, fecha: null })),
   pasoNuevo: (v, d) => renglon(v, (texto) => datos.rutinas[d.cual].push({ id: nuevoId(), texto })),
   proximoNuevo: (v, d) => renglon(v, (texto) => de('notas', d.id).pasos.push({ id: nuevoId(), texto, tarea: null })),
 };

@@ -8,6 +8,9 @@ const opciones = (pares, valor) => pares.map(([v, t]) => html`<option value="${v
 const minutos = (valor) => opciones([...new Set([...CUARTOS, valor])].sort((a, b) => a - b).map((m) => [m, duracion(m)]), valor);
 const areas = (datos, valor) => html`<fieldset class="chips"><legend>Área</legend>${datos.areas.map((a) => html`<label class="${a.id}"><input type="radio" name="area" value="${a.id}" ${a.id === valor && html`checked`}><span>${a.nombre}</span></label>`)}</fieldset>`;
 
+const paraCuando = (fecha) => html`<div class="con-boton"><label class="campo">Para cuándo (si querés)<input type="date" name="fecha" value="${fecha}"></label>
+  <button type="button" class="suave" data-accion="sinFecha">Sin fecha</button></div>`;
+
 const marco = (titulo, form, d, cuerpo, { boton = 'Guardar', borrar, extra } = {}) => html`<form data-form="${form}" data-id="${d.id ?? ''}" data-paso="${d.paso ?? ''}">
   <h2>${titulo}</h2>${cuerpo}<p class="error" role="alert" hidden></p>
   <div class="botones"><button class="lleno">${boton}</button>${extra}<button type="button" class="suave" data-accion="cerrarFicha">Cancelar</button>
@@ -33,11 +36,11 @@ export const fichas = {
   },
   tarea(datos, ui, d) {
     const t = datos.tareas.find((x) => x.id === d.id);
-    return marco('Tarea', 'tarea', d, html`<label class="campo">Qué hay que hacer<input name="texto" value="${t.texto}" autocomplete="off"></label>${areas(datos, t.area)}`, { borrar: 'borrarTarea' });
+    return marco('Tarea', 'tarea', d, html`<label class="campo">Qué hay que hacer<input name="texto" value="${t.texto}" autocomplete="off"></label>${paraCuando(t.fecha)}${areas(datos, t.area)}`, { borrar: 'borrarTarea' });
   },
   pasoATarea(datos, ui, d) {
     const n = datos.notas.find((x) => x.id === d.id), r = datos.reuniones.find((x) => x.id === n.reunion);
-    return marco('Pasar a tareas', 'pasoATarea', d, html`<p class="explica">${n.pasos.find((p) => p.id === d.paso).texto}</p>${areas(datos, r?.area ?? 'a1')}`, { boton: 'Pasar a tareas' });
+    return marco('Pasar a tareas', 'pasoATarea', d, html`<p class="explica">${n.pasos.find((p) => p.id === d.paso).texto}</p>${paraCuando(null)}${areas(datos, r?.area ?? 'a1')}`, { boton: 'Pasar a tareas' });
   },
   aviso(datos, ui, d) {
     const tipo = d.tipo ?? 'cumple';

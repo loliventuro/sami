@@ -2,6 +2,10 @@
 
 Qué cambió en cada versión, contado para quien usa Sami.
 
+## 0.5.0
+
+- Las tareas pueden tener fecha: tocá una tarea y elegí para cuándo es. Ese día aparece en Hoy, y también la ves en Semana. Las que ya tenías quedan igual, sin fecha.
+
 ## 0.4.0
 
 - Sami estrena estilo: Vidrio, con tarjetas translúcidas sobre luces de color. El anterior se llama Liso y sigue disponible en Ajustes.

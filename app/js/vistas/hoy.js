@@ -1,7 +1,7 @@
 import { html, icono, tilde } from '../html.js';
 import { anillo } from '../dibujos.js';
 import { DIAS, aHora, aMinutos, cuanFalta, diaSemana, distancia, duracion, mes, mesEntero, numero, sumar } from '../fechas.js';
-import { avisosPara, cae, horasDe, partir, porArea, reunionesDe, sumaMin } from '../reglas.js';
+import { avisosPara, cae, horasDe, partir, porArea, reunionesDe, sumaMin, tareasDe } from '../reglas.js';
 import { verDia } from '../datos.js';
 
 function saludo(datos, ui) {
@@ -29,7 +29,7 @@ const dato = (tinte, nombre, valor, detalle) => html`<li class="dato tinte ${tin
 
 function almanaque(datos, ui) {
   const base = ui.mes ?? ui.fecha;
-  const conAlgo = (f) => datos.reuniones.some((r) => r.fecha === f) || datos.avisos.some((a) => a.repite !== 'semanal' && cae(a, f));
+  const conAlgo = (f) => datos.reuniones.some((r) => r.fecha === f) || datos.tareas.some((t) => t.fecha === f && !t.hecha) || datos.avisos.some((a) => a.repite !== 'semanal' && cae(a, f));
   return html`<section class="tarjeta almanaque"><div class="cabeza">
       <button type="button" class="redondo" data-accion="moverMes" data-meses="-1" aria-label="Mes anterior">${icono('atras')}</button>
       <h2>${mes(base)} ${base.slice(0, 4)}</h2>
@@ -53,6 +53,9 @@ const avisoHoy = (a) => html`<li class="fila">
   <button type="button" class="texto" data-accion="ficha" data-ficha="aviso" data-id="${a.id}"><span class="${a.hecho ? 'hecha' : ''}">${a.titulo}</span>
     <small class="${a.faltan < 0 ? 'vencido' : ''}">${a.faltan === 0 ? `Hoy, ${a.hora}` : cuanFalta(a.faltan)}</small></button><span class="tipo">${icono(a.tipo)}</span></li>`;
 
+const tareaHoy = (t) => html`<li class="fila">${tilde(t.hecha, `Hecha: ${t.texto}`, html`data-accion="tarea" data-id="${t.id}"`)}
+  <button type="button" class="texto ${t.hecha ? 'hecha' : ''}" data-accion="ficha" data-ficha="tarea" data-id="${t.id}"><span>${t.texto}</span></button></li>`;
+
 function rutinaDelDia(datos, f, cual, nombre) {
   const hechos = verDia(datos, f).rutinas[cual], pasos = datos.rutinas[cual], n = pasos.filter((p) => hechos.includes(p.id)).length;
   return html`<div><h3>${nombre}<small>${n} de ${pasos.length}</small></h3><div class="barra" aria-hidden="true"><i style="width:${pasos.length ? (n / pasos.length) * 100 : 0}%"></i></div>
@@ -66,6 +69,7 @@ export function hoy(datos, ui) {
   const avisos = avisosPara(datos, f), reuniones = reunionesDe(datos, f), partes = partir(reuniones, f === ui.hoy ? ui.ahora : f < ui.hoy ? 9999 : -1);
   const que = partes.siguen[0], pendientes = avisos.filter((a) => !a.hecho), escritas = d.prioridades.filter((p) => p.texto.trim());
   const ayer = verDia(datos, sumar(f, -1)).prioridades.filter((p) => p.texto.trim() && !p.hecha);
+  const tareas = tareasDe(datos, f);
   const copia = datos.ajustes.ultimaCopia;
   const faltaCopia = f === ui.hoy && (copia ? distancia(copia, ui.hoy) >= 14 : datos.horas.length + datos.notas.length + datos.tareas.length + datos.avisos.length >= 15);
   return html`<div class="tablero"><div class="centro">
@@ -89,6 +93,7 @@ export function hoy(datos, ui) {
           ${tilde(p.hecha, `Prioridad ${i + 1} hecha`, html`data-accion="prioridad" data-i="${i}"`)}
           <textarea rows="1" class="alto ${p.hecha ? 'hecha' : ''}" data-campo="prioridad" data-i="${i}" aria-label="Prioridad ${i + 1}" placeholder="${['Lo más importante', 'Lo segundo', 'Lo tercero'][i]}" enterkeyhint="done">${p.texto}</textarea></li>`)}</ol>
         ${!escritas.length && ayer.length > 0 && html`<button type="button" class="suave" data-accion="traerAyer">Traer ${ayer.length === 1 ? 'la que quedó' : `las ${ayer.length} que quedaron`} del día anterior</button>`}
+        ${tareas.length > 0 && html`<h2>Tareas</h2><ul class="lista">${tareas.map(tareaHoy)}</ul>`}
         <h2>Avisos</h2>
         ${avisos.length ? html`<ul class="lista">${avisos.map(avisoHoy)}</ul>` : html`<p class="vacio">Nada para hoy ni para los próximos días.</p>`}
       </section>
