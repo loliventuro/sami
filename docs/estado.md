@@ -26,6 +26,15 @@ repository is public.
 - **Next:** loading the owner's own information. It never enters the
   repository. The way is a backup file restored from *Ajustes* › *Recuperar una
   copia*, which **replaces** whatever is loaded: ask first.
+- **Direction decided by the owner (2026-12-26):** Sami should feel like a
+  personal assistant ("my Jarvis"). Two parts, in this order: (1) a Sami that
+  gets ahead, with fixed rules, free and offline: what today holds, what is
+  slipping, where to start; (2) an AI chat **inside** Sami that can also change
+  the planner after a yes. The owner chose it knowing it is paid per use, needs
+  internet and sends out what is needed to answer. Neither has a spec yet. The
+  chat's spec must settle product principles 1 and 3 in `AGENTS.md` and the
+  policy in `app/index.html`, which today forbid it. References: four reels of
+  life dashboards (habits, money, goals, trips), none of those requested yet.
 - **Assumed, never decided by the owner:** data only on the iPad, a public
   repository, GitHub Pages. Another address means moving the data with a copy.
 
