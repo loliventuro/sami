@@ -13,6 +13,7 @@ Acceptance / Tests / Agent notes.
 ## Spec Order
 
 1. `001-el-planner.md` — what Sami is and contains.
+2. `002-sami-se-adelanta.md` — task dates and the summary at the top of Hoy.
 
 ## Where Detail Lives (topic → spec)
 
@@ -22,6 +23,7 @@ looking for the right spec reads this file; nothing duplicates it.
 | Topic | Spec |
 |---|---|
 | what goes in the planner, sections, reminders, data | `001` |
+| the daily summary, where to start, what is slipping, task dates | `002` |
 
 One row per topic once specs exist. Keep the topic in the words someone would
 actually use to look for it, not in the spec's own vocabulary.
