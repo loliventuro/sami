@@ -2,6 +2,11 @@
 
 Qué cambió en cada versión, contado para quien usa Sami.
 
+## 0.6.0
+
+- Sección nueva: Proyectos. De cada uno ves en qué está, el próximo paso, las fechas clave y lo que querés recordar. Un botón abre su carpeta, por ejemplo en Drive.
+- El próximo paso sale solo: es la tarea del proyecto con la fecha más cercana. También aparece en Hoy cuando le toca.
+
 ## 0.5.0
 
 - Hoy te recibe con un resumen: tus reuniones y el próximo hueco libre, por dónde conviene empezar y qué se te está pasando. Cambia solo a lo largo del día.

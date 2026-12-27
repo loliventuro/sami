@@ -178,6 +178,14 @@ summary { min-height: 44px; display: flex; align-items: center; font-weight: 550
 .etiqueta { color: var(--tinta); background: color-mix(in srgb, var(--c) calc(60% * var(--llena)), var(--papel)); border-radius: 8px; padding: 5px 10px; font-weight: 550; }
 .invitacion { display: grid; justify-items: center; text-align: center; padding: 48px 24px; font-size: 17px; color: var(--gris); } .invitacion p { max-width: 42ch; }
 
+/* Proyectos */
+a.suave { color: inherit; text-decoration: none; }
+.areas .tarjeta.tinte > h2 > span:first-child { flex: 1; min-width: 0; }
+.franja { display: flex; align-items: center; gap: 14px; min-width: 0; } .franja h1 { overflow-wrap: anywhere; } .franja .etiqueta, h2 .etiqueta { font-size: 14px; white-space: nowrap; }
+.proyecto { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; } .pila-tarjetas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.dos { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; min-height: 46px; padding: 11px 0; text-align: left; font-weight: 500; overflow-wrap: anywhere; } .dos small { font-weight: 450; text-align: right; }
+.dos + .dos, .lista li + li > .dos { border-top: 1px solid var(--borde); }
+
 /* Fichas y ajustes */
 .campo { display: grid; gap: 6px; font-weight: 600; min-width: 0; }
 .campo input, .campo select { font-weight: 500; width: 100%; min-width: 0; min-height: 48px; border: 1px solid color-mix(in srgb, var(--gris) 70%, var(--papel)); border-radius: 10px; background-color: var(--papel); padding: 0 14px; -webkit-appearance: none; appearance: none; text-align: left; }

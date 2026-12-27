@@ -1,23 +1,24 @@
 import { html, icono } from './html.js';
-import { abrir, guardar, hacerCopia, leerCopia, nuevoId, pasarAManana, tocarDia, verDia, CLAVE } from './datos.js';
+import { abrir, guardar, hacerCopia, leerCopia, esEnlace, nuevoId, pasarAManana, tocarDia, verDia, CLAVE } from './datos.js';
 import { esFecha, esHora, hoy as fechaDeHoy, lunesDe, minutosAhora, moverMes, sumar } from './fechas.js';
 import { firma, quedo } from './reglas.js';
 import { evento } from './calendario.js';
 import { fichas } from './fichas.js';
 import { hoy } from './vistas/hoy.js';
 import { semana } from './vistas/semana.js';
+import { proyectos } from './vistas/proyectos.js';
 import { areas } from './vistas/areas.js';
 import { rutinas } from './vistas/rutinas.js';
 import { notas } from './vistas/notas.js';
 import { avisos } from './vistas/avisos.js';
 import { ajustes } from './vistas/ajustes.js';
 
-const VISTAS = { hoy: ['Hoy', hoy], semana: ['Semana', semana], areas: ['Áreas', areas], rutinas: ['Rutinas', rutinas], notas: ['Notas', notas], avisos: ['Avisos', avisos], ajustes: ['Ajustes', ajustes] };
+const VISTAS = { hoy: ['Hoy', hoy], semana: ['Semana', semana], proyectos: ['Proyectos', proyectos], areas: ['Áreas', areas], rutinas: ['Rutinas', rutinas], notas: ['Notas', notas], avisos: ['Avisos', avisos], ajustes: ['Ajustes', ajustes] };
 const $ = (s) => document.querySelector(s);
 const hoja = $('#hoja'), ficha = $('#ficha'), mensaje = $('#mensaje');
 
 let { datos, ilegible } = abrir(localStorage);
-const ui = { vista: 'hoy', hoy: fechaDeHoy(), ahora: minutosAhora(), fecha: fechaDeHoy(), semana: fechaDeHoy(), mes: null, nota: null, abiertas: new Set() };
+const ui = { vista: 'hoy', hoy: fechaDeHoy(), ahora: minutosAhora(), fecha: fechaDeHoy(), semana: fechaDeHoy(), mes: null, nota: null, proyecto: null, abiertas: new Set() };
 let copiaLeida = null, deshacer = null, reloj = 0;
 
 // ---------------------------------------------------------------- guardar y dibujar
@@ -66,14 +67,17 @@ function callar() { clearTimeout(reloj); deshacer = null; mensaje.hidden = true;
 
 function abrirFicha(cual, d = {}) {
   ficha.innerHTML = fichas[cual](datos, ui, d);
-  alternarSemanal();
+  mostrarCampos();
   if (!ficha.open) ficha.showModal();
   if (!d.id && !d.resumen) ficha.querySelector('input[name=titulo]')?.focus();
 }
-function alternarSemanal() {
+function mostrarCampos() {
   const s = ficha.querySelector('[name=repite]')?.value === 'semanal';
   ficha.querySelectorAll('.semanal').forEach((e) => { e.hidden = !s; });
   ficha.querySelectorAll('.no-semanal').forEach((e) => { e.hidden = s; });
+  const forma = ficha.querySelector('[name=forma]')?.value;
+  ficha.querySelectorAll('.si-dia').forEach((e) => { e.hidden = forma !== 'dia'; });
+  ficha.querySelectorAll('.si-mes').forEach((e) => { e.hidden = forma !== 'mes'; });
 }
 
 /** Entrega un archivo: primero la hoja de compartir del iPad, y si no existe, descarga. */
@@ -96,7 +100,8 @@ const de = (lista, id) => datos[lista].find((x) => x.id === id);
 const quitar = (lista, id) => { datos[lista] = datos[lista].filter((x) => x.id !== id); };
 
 const acciones = {
-  ir: (d) => ir(d.vista),
+  ir: (d) => { ui.proyecto = null; ir(d.vista); },
+  abrirProyecto: (d) => { ui.proyecto = d.id; ir('proyectos'); },
   mensaje: () => { const f = deshacer; callar(); f?.(); },
   callar,
   ficha: (d) => abrirFicha(d.ficha, d),
@@ -128,6 +133,14 @@ const acciones = {
   borrarReunion: (d) => { ficha.close(); cambiar(() => { quitar('reuniones', d.id); }, { borrado: 'Reunión borrada. Sus notas quedan en Notas.' }); },
   borrarHoras: (d) => { ficha.close(); cambiar(() => quitar('horas', d.id), { borrado: 'Horas borradas.' }); },
   borrarTarea: (d) => { ficha.close(); cambiar(() => quitar('tareas', d.id), { borrado: 'Tarea borrada.' }); },
+  borrarProyecto: (d) => {
+    ficha.close();
+    cambiar(() => {
+      for (const t of datos.tareas) if (t.proyecto === d.id) t.proyecto = null;
+      quitar('proyectos', d.id);
+    }, { borrado: 'Proyecto borrado. Sus tareas quedan en Áreas.' });
+  },
+  borrarFechaClave: (d) => { ficha.close(); cambiar(() => { const p = de('proyectos', d.id); p.fechas = p.fechas.filter((f) => f.id !== d.paso); }, { borrado: 'Fecha clave borrada.' }); },
   borrarAviso: (d) => {
     const pasado = de('avisos', d.id).pasado;
     ficha.close();
@@ -178,6 +191,7 @@ const campos = {
   paso: (d, v) => { datos.rutinas[d.cual].find((p) => p.id === d.id).texto = v; },
   notaTitulo: (d, v) => { de('notas', d.id).titulo = v; },
   notaCuerpo: (d, v) => { de('notas', d.id).cuerpo = v; },
+  recordar: (d, v) => { de('proyectos', d.id).recordar = v; },
   nombre: (d, v) => { datos.ajustes.nombre = v; },
   area: (d, v) => { datos.areas.find((a) => a.id === d.id).nombre = v; },
 };
@@ -198,7 +212,7 @@ const cambios = {
     try {
       copiaLeida = leerCopia(await f.text());
       const c = copiaLeida, n = (x, uno, varios) => `${x.length} ${x.length === 1 ? uno : varios}`;
-      abrirFicha('copia', { resumen: `Tiene ${n(c.reuniones, 'reunión', 'reuniones')}, ${n(c.horas, 'carga de horas', 'cargas de horas')}, ${n(c.tareas, 'tarea', 'tareas')}, ${n(c.notas, 'nota', 'notas')} y ${n(c.avisos, 'aviso', 'avisos')}.` });
+      abrirFicha('copia', { resumen: `Tiene ${n(c.reuniones, 'reunión', 'reuniones')}, ${n(c.horas, 'carga de horas', 'cargas de horas')}, ${n(c.tareas, 'tarea', 'tareas')}, ${n(c.notas, 'nota', 'notas')}, ${n(c.avisos, 'aviso', 'avisos')} y ${n(c.proyectos, 'proyecto', 'proyectos')}.` });
     } catch { avisar('Ese archivo no es una copia de Sami. Buscá uno que empiece con “sami-copia”.'); }
   },
 };
@@ -220,7 +234,23 @@ const formularios = {
   },
   tarea(v, d) {
     if (!v.texto.trim()) return 'Escribí qué hay que hacer.';
-    guardarEn('tareas', d.id, { texto: v.texto.trim(), area: v.area, fecha: v.fecha || null });
+    guardarEn('tareas', d.id, { texto: v.texto.trim(), area: v.area, fecha: v.fecha || null, proyecto: v.proyecto || null });
+  },
+  proyecto(v, d) {
+    const valores = { nombre: v.titulo.trim(), estado: v.estado, area: v.area, enlace: v.enlace.trim() };
+    if (!valores.nombre) return 'Escribí el nombre.';
+    if (valores.enlace && !esEnlace(valores.enlace)) return 'La dirección tiene que empezar con https://';
+    ui.proyecto = d.id || nuevoId();
+    cambiar(() => { if (d.id) Object.assign(de('proyectos', d.id), valores); else datos.proyectos.push({ id: ui.proyecto, ...valores, recordar: '', fechas: [] }); });
+  },
+  fechaClave(v, d) {
+    const texto = v.titulo.trim(), cuando = { dia: v.dia, mes: `${v.anio}-${v.mes}`, nada: null }[v.forma];
+    if (!texto) return 'Escribí qué es.';
+    if (v.forma === 'dia' && !esFecha(v.dia)) return 'Elegí el día.';
+    cambiar(() => {
+      const { fechas } = de('proyectos', d.id), f = fechas.find((x) => x.id === d.paso);
+      if (f) Object.assign(f, { texto, cuando }); else fechas.push({ id: nuevoId(), texto, cuando });
+    });
   },
   aviso(v, d, form) {
     const dias = form.getAll('dias').map(Number), semanal = v.repite === 'semanal';
@@ -239,7 +269,7 @@ const formularios = {
     });
   },
   copia() { ui.nota = null; cambiar(() => { datos = copiaLeida; }, { borrado: 'Copia recuperada.' }); },
-  tareaNueva: (v, d) => renglon(v, (texto) => datos.tareas.push({ id: nuevoId(), texto, area: d.area, hecha: false, fecha: null, proyecto: null })),
+  tareaNueva: (v, d) => renglon(v, (texto) => datos.tareas.push({ id: nuevoId(), texto, area: d.area, hecha: false, fecha: null, proyecto: d.proyecto || null })),
   pasoNuevo: (v, d) => renglon(v, (texto) => datos.rutinas[d.cual].push({ id: nuevoId(), texto })),
   proximoNuevo: (v, d) => renglon(v, (texto) => de('notas', d.id).pasos.push({ id: nuevoId(), texto, tarea: null })),
 };
@@ -260,7 +290,7 @@ document.addEventListener('change', (e) => {
   if (cambio) cambios[cambio](e.target.value, e.target);
   // Se espera al toque que sacó el foco: redibujar antes se lo comería.
   if (campo) setTimeout(() => { if (e.target.isConnected) alSalir[campo]?.(e.target.dataset, e.target.value); }, 200);
-  if (e.target.name === 'repite') alternarSemanal();
+  if (['repite', 'forma'].includes(e.target.name)) mostrarCampos();
 });
 document.addEventListener('submit', (e) => {
   e.preventDefault();

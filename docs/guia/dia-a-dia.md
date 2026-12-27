@@ -4,7 +4,7 @@
 
 Desde las 18, en lugar de Empezá por aparece **Quedó sin hacer**, con las prioridades y tareas de hoy que faltan. **Pasar a mañana** las lleva a los lugares libres de mañana. Si mañana ya tiene sus tres prioridades, no pisa ninguna y te avisa cuántas quedaron.
 
-**Hoy.** Debajo tenés los números del día. En el calendario tocás cualquier fecha para abrirla; el puntito marca los días con reuniones o avisos. En Reuniones, el **+** agrega una y tocando la reunión la cambiás. Escribí hasta tres prioridades y tildalas. Si ayer quedó algo sin hacer, un botón lo trae. En Horas, el **+** carga cuánto trabajaste; tocá **Sin pasar** cuando ya las cargaste en el sistema del trabajo. Con las flechas vas a otros días y **Volver a hoy** te trae de vuelta.
+**Hoy.** Debajo tenés los números del día. En el calendario tocás cualquier fecha para abrirla; el puntito marca los días con reuniones, tareas, fechas clave o avisos. En Reuniones, el **+** agrega una y tocando la reunión la cambiás. Escribí hasta tres prioridades y tildalas. Si ayer quedó algo sin hacer, un botón lo trae. En Horas, el **+** carga cuánto trabajaste; tocá **Sin pasar** cuando ya las cargaste en el sistema del trabajo. Con las flechas vas a otros días y **Volver a hoy** te trae de vuelta.
 
 **Semana.** Los siete días con sus horarios, el foco de la semana y las horas por área. Tocá un hueco para agregar una reunión, la reunión para cambiarla, o el nombre del día para abrirlo.
 

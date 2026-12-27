@@ -137,6 +137,8 @@ export function fechaCercana({ fechas }, hoy) {
   const orden = (f) => (f.cuando === null ? FILA_SIN_FECHA : f.cuando.length === 7 ? `${f.cuando}-99` : f.cuando);
   return fechas.filter((f) => orden(f) >= hoy).sort((a, b) => orden(a).localeCompare(orden(b)))[0] ?? null;
 }
+/** Lo que se sabe de una tarea y el proyecto al que pertenece, en una línea. */
+export const conProyecto = (datos, t, dato) => [dato, datos.proyectos.find((p) => p.id === t.proyecto)?.nombre].filter(Boolean).join(' · ');
 /** Las fechas clave con día exacto que caen en esta fecha. */
 export const clavesDe = (datos, f) => datos.proyectos.flatMap((p) => p.fechas.filter((x) => x.cuando === f).map((x) => ({ ...x, proyecto: p })));
 
