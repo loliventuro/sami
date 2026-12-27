@@ -1,7 +1,7 @@
 // Guarda la app en el iPad para que abra sin internet. Las dos constantes las
 // escribe `npm run version`.
-const VERSION = '131603e955';
-const ARCHIVOS = ['./', 'estilos.css', 'fuentes/figtree.woff2', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png', 'index.html', 'js/app.js', 'js/calendario.js', 'js/datos.js', 'js/dibujos.js', 'js/fechas.js', 'js/fichas.js', 'js/html.js', 'js/reglas.js', 'js/vistas/ajustes.js', 'js/vistas/areas.js', 'js/vistas/avisos.js', 'js/vistas/hoy.js', 'js/vistas/notas.js', 'js/vistas/proyectos.js', 'js/vistas/resumen.js', 'js/vistas/rutinas.js', 'js/vistas/semana.js', 'manifest.webmanifest'];
+const VERSION = '0a1d193719';
+const ARCHIVOS = ['./', 'estilos.css', 'fuentes/figtree.woff2', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png', 'index.html', 'js/app.js', 'js/calendario.js', 'js/datos.js', 'js/dibujos.js', 'js/fechas.js', 'js/fichas.js', 'js/html.js', 'js/reglas.js', 'js/vistas/ajustes.js', 'js/vistas/areas.js', 'js/vistas/avisos.js', 'js/vistas/descanso.js', 'js/vistas/hoy.js', 'js/vistas/notas.js', 'js/vistas/proyectos.js', 'js/vistas/resumen.js', 'js/vistas/rutinas.js', 'js/vistas/semana.js', 'manifest.webmanifest'];
 const CAJA = `sami-${VERSION}`;
 
 self.addEventListener('install', (e) => {

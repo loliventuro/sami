@@ -74,5 +74,10 @@ export const fichas = {
       <div class="juntos si-mes"><label class="campo">Mes<select name="mes">${opciones(MESES.map((m, i) => [String(i + 1).padStart(2, '0'), m]), c.slice(5, 7))}</select></label>
         <label class="campo">Año<select name="anio">${opciones([...new Set([0, 1, 2, 3, 4].map((i) => anio + i).concat(suyo))].sort().map((a) => [a, a]), suyo)}</select></label></div>`, { borrar: f.id && 'borrarFechaClave' });
   },
+  vacaciones(datos, ui, d) {
+    const v = datos.vacaciones.find((x) => x.id === d.id) ?? { desde: '', hasta: '' };
+    return marco(v.id ? 'Vacaciones' : 'Agregar vacaciones', 'vacaciones', d, html`<div class="juntos"><label class="campo">Primer día<input type="date" name="desde" value="${v.desde}"></label>
+      <label class="campo">Último día<input type="date" name="hasta" value="${v.hasta}"></label></div>`, { borrar: v.id && 'borrarVacaciones' });
+  },
   copia: (datos, ui, d) => marco('Recuperar esta copia', 'copia', {}, html`<p class="explica">${d.resumen}</p><p class="explica">Va a reemplazar todo lo que hay ahora en Sami.</p>`, { boton: 'Reemplazar con la copia' }),
 };

@@ -39,8 +39,9 @@ repository is public.
   policy in `app/index.html`, which today forbid it. References: four reels of
   life dashboards (habits, money, goals, trips), none of those requested yet.
 - **In progress (2026-12-27):** projects and vacations, `specs/003`. The owner chose
-  follow-up with the documents outside Sami, and approved the sketches. The plan
-  awaits their yes; no code yet.
+  follow-up with the documents outside Sami, and approved the sketches and
+  the plan. Built as 0.6.0 on `main`, **not published**: it needs their yes, and then
+  the same check on the iPad as 0.5.0. The screen test now runs in two halves at once.
 - **Assumed, never decided by the owner:** data only on the iPad, a public
   repository, GitHub Pages. Another address means moving the data with a copy.
 

@@ -6,6 +6,6 @@
     "servir": "python3 -m http.server 4173 --bind 127.0.0.1",
     "version": "node herramientas/version.mjs",
     "test": "node --test pruebas/*.test.js",
-    "pantalla": "node pruebas/pantalla.mjs"
+    "pantalla": "node herramientas/pantalla.mjs"
   }
 }

@@ -1,8 +1,8 @@
 # 003 — Projects and vacations
 
-**Status:** the owner approved the sketches on 2026-12-27; the plan in
-`docs/superpowers/plans/003-proyectos-y-vacaciones.md` awaits their approval. Nothing is
-built. *Asked* is what the owner requested or approved in the sketches. *Assumed* was
+**Status:** the owner approved the sketches and the plan in
+`docs/superpowers/plans/003-proyectos-y-vacaciones.md` on 2026-12-27. Built, not yet
+published nor used on the iPad. *Asked* is what the owner requested or approved in the sketches. *Assumed* was
 chosen by the agent, is cheap to change, and the owner has not decided it.
 
 Extends `001` (a new section) and `002` (the summary stays quiet on vacation).
@@ -78,7 +78,7 @@ iPad and recognises the sketches in them.
 ## Tests
 
 `pruebas/proyectos.test.js` for the rules, `pruebas/datos.test.js` for older data and the
-backup round trip, `pruebas/pantalla.mjs` for the path by touch.
+backup round trip, `pruebas/pantalla-proyectos.mjs` for the path by touch.
 
 ## Agent notes
 

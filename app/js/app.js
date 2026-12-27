@@ -1,7 +1,7 @@
 import { html, icono } from './html.js';
 import { abrir, guardar, hacerCopia, leerCopia, esEnlace, nuevoId, pasarAManana, tocarDia, verDia, CLAVE } from './datos.js';
-import { esFecha, esHora, hoy as fechaDeHoy, lunesDe, minutosAhora, moverMes, sumar } from './fechas.js';
-import { firma, quedo } from './reglas.js';
+import { diaEscrito, esFecha, esHora, hoy as fechaDeHoy, lunesDe, minutosAhora, moverMes, sumar } from './fechas.js';
+import { firma, quedo, siguiente } from './reglas.js';
 import { evento } from './calendario.js';
 import { fichas } from './fichas.js';
 import { hoy } from './vistas/hoy.js';
@@ -18,7 +18,7 @@ const $ = (s) => document.querySelector(s);
 const hoja = $('#hoja'), ficha = $('#ficha'), mensaje = $('#mensaje');
 
 let { datos, ilegible } = abrir(localStorage);
-const ui = { vista: 'hoy', hoy: fechaDeHoy(), ahora: minutosAhora(), fecha: fechaDeHoy(), semana: fechaDeHoy(), mes: null, nota: null, proyecto: null, abiertas: new Set() };
+const ui = { vista: 'hoy', hoy: fechaDeHoy(), ahora: minutosAhora(), fecha: fechaDeHoy(), semana: fechaDeHoy(), mes: null, nota: null, proyecto: null, completo: null, abiertas: new Set() };
 let copiaLeida = null, deshacer = null, reloj = 0;
 
 // ---------------------------------------------------------------- guardar y dibujar
@@ -114,6 +114,7 @@ const acciones = {
   moverSemana: (d) => { ui.semana = sumar(ui.semana, Number(d.dias)); dibujar(); },
   irSemana: () => { ui.semana = ui.hoy; dibujar(); },
   abrirDia: (d) => { ui.fecha = d.fecha; ui.mes = null; ir('hoy'); },
+  completo: () => { ui.completo = ui.completo === ui.fecha ? null : ui.fecha; dibujar(); },
   prioridad: (d) => cambiar(() => { const p = tocarDia(datos, ui.fecha).prioridades[d.i]; p.hecha = !p.hecha; }),
   traerAyer: () => cambiar(() => {
     const quedaron = verDia(datos, sumar(ui.fecha, -1)).prioridades.filter((p) => p.texto.trim() && !p.hecha);
@@ -125,14 +126,16 @@ const acciones = {
   tarea: (d) => cambiar(() => { const t = de('tareas', d.id); t.hecha = !t.hecha; }),
   tareaHoy: (d) => cambiar(() => { de('tareas', d.id).fecha = ui.hoy; }),
   pasarAManana: () => {
-    const prueba = structuredClone(datos), manana = sumar(ui.hoy, 1), sobran = pasarAManana(prueba, quedo(prueba, ui.hoy), manana);
-    const dice = sobran ? `Mañana ya tiene sus tres prioridades. ${sobran === 1 ? 'Quedó 1' : `Quedaron ${sobran}`} acá.` : 'Pasado a mañana.';
+    const prueba = structuredClone(datos), manana = siguiente(datos, ui.hoy), sobran = pasarAManana(prueba, quedo(prueba, ui.hoy), manana);
+    const otro = manana !== sumar(ui.hoy, 1) && `l ${diaEscrito(manana, ui.hoy)}`;
+    const dice = sobran ? `${otro ? `E${otro}` : 'Mañana'} ya tiene sus tres prioridades. ${sobran === 1 ? 'Quedó 1' : `Quedaron ${sobran}`} acá.` : `Pasado a${otro || ' mañana'}.`;
     cambiar(() => { datos = prueba; }, { borrado: dice });
   },
   avisoHecho: (d) => cambiar(() => alternar(de('avisos', d.id).hechos, d.fecha)),
   borrarReunion: (d) => { ficha.close(); cambiar(() => { quitar('reuniones', d.id); }, { borrado: 'Reunión borrada. Sus notas quedan en Notas.' }); },
   borrarHoras: (d) => { ficha.close(); cambiar(() => quitar('horas', d.id), { borrado: 'Horas borradas.' }); },
   borrarTarea: (d) => { ficha.close(); cambiar(() => quitar('tareas', d.id), { borrado: 'Tarea borrada.' }); },
+  borrarVacaciones: (d) => { ficha.close(); cambiar(() => quitar('vacaciones', d.id), { borrado: 'Vacaciones borradas.' }); },
   borrarProyecto: (d) => {
     ficha.close();
     cambiar(() => {
@@ -251,6 +254,11 @@ const formularios = {
       const { fechas } = de('proyectos', d.id), f = fechas.find((x) => x.id === d.paso);
       if (f) Object.assign(f, { texto, cuando }); else fechas.push({ id: nuevoId(), texto, cuando });
     });
+  },
+  vacaciones(v, d) {
+    if (!esFecha(v.desde) || !esFecha(v.hasta)) return 'Faltan las fechas.';
+    if (v.hasta < v.desde) return 'La vuelta no puede ser antes de la salida.';
+    guardarEn('vacaciones', d.id, { desde: v.desde, hasta: v.hasta });
   },
   aviso(v, d, form) {
     const dias = form.getAll('dias').map(Number), semanal = v.repite === 'semanal';

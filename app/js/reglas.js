@@ -119,9 +119,11 @@ export function pasando(datos, hoy) {
   ];
 }
 
-/** Lo de hoy que quedó sin hacer y todavía no está en mañana. */
+/** A qué día pasa lo de hoy: mañana, o el día de la vuelta si mañana es de vacaciones. */
+export const siguiente = (datos, hoy) => vuelta(datos, sumar(hoy, 1));
+/** Lo de hoy que quedó sin hacer y todavía no está en el día al que pasa. */
 export function quedo(datos, hoy) {
-  const manana = verDia(datos, sumar(hoy, 1)).prioridades.map((p) => p.texto.trim());
+  const manana = verDia(datos, siguiente(datos, hoy)).prioridades.map((p) => p.texto.trim());
   return { prioridades: sinHacer(datos, hoy).filter((p) => !manana.includes(p.texto)).map(({ i, texto }) => ({ i, texto })), tareas: tareasDe(datos, hoy).filter((t) => !t.hecha) };
 }
 

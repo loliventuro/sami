@@ -1,50 +1,11 @@
-// Maneja Sami como lo haría una persona, en tamaño iPad Air 11".
-// Uso: npm run pantalla [carpeta-para-las-fotos]
+// Maneja Sami como lo haría una persona. Uso: npm run pantalla [carpeta-para-las-fotos]
+// Proyectos y vacaciones están en pantalla-proyectos.mjs, que corre a la vez.
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import { createRequire } from 'node:module';
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { extname, join } from 'node:path';
-const { chromium } = createRequire(import.meta.url)('playwright');
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fotos, preparar } from './preparar.mjs';
+const { p, ctx, srv, raiz, boton, seccion, chip, guardarFicha, foto, leer, cerrar } = await preparar('2026-03-11T10:40:00-03:00');
 
-const fotos = process.argv[2], raiz = mkdtempSync(join(tmpdir(), 'sami-'));
-cpSync(new URL('../app/', import.meta.url).pathname, raiz, { recursive: true });
-const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const srv = createServer((q, r) => {
-  let p = new URL(q.url, 'http://x').pathname.replace(/^\/sami\/app/, '');
-  if (p.endsWith('/')) p += 'index.html';
-  try { r.setHeader('content-type', TIPOS[extname(p)] ?? 'text/plain'); r.end(readFileSync(join(raiz, p))); } catch { r.statusCode = 404; r.end(); }
-});
-await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
-const URL_APP = `http://127.0.0.1:${srv.address().port}/sami/app/`;
-
-const nav = await chromium.launch();
-const ctx = await nav.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, locale: 'es-AR', timezoneId: 'America/Argentina/Buenos_Aires', acceptDownloads: true });
-const p = await ctx.newPage(), fallas = [];
-p.setDefaultTimeout(8000);
-p.on('pageerror', (e) => fallas.push(e.message));
-p.on('console', (m) => { if (m.type() === 'error') fallas.push(m.text()); });
-await p.clock.install({ time: new Date('2026-03-11T10:40:00-03:00') });
-const boton = (n, o) => p.getByRole('button', { name: n, ...o });
-const seccion = (n) => p.getByRole('navigation').getByRole('button', { name: n }).click();
-const chip = (n) => p.locator('dialog .chips label', { hasText: n }).tap();
-const guardarFicha = () => p.locator('dialog button.lleno').tap();
-const foto = async (n) => {
-  for (const [o, width, height] of [['h', 1180, 820], ['v', 820, 1180], ['m', 590, 820]]) {
-    await p.setViewportSize({ width, height });
-    const sobra = await p.evaluate(() => [document.documentElement, document.querySelector('#hoja')].map((e) => e.scrollWidth - e.clientWidth));
-    assert.ok(Math.max(...sobra) <= 0, `${n} ${o}: se sale de costado ${sobra}`);
-    const afuera = await p.locator('.tarjeta .fila:visible, .tarjeta .renglon:visible').evaluateAll((fs) => fs.filter((f) => f.getBoundingClientRect().right > f.closest('.tarjeta').getBoundingClientRect().right - 8).map((f) => f.textContent));
-    assert.deepEqual(afuera, [], `${n} ${o}: renglones que se salen de su tarjeta`);
-    const chicos = await p.locator('#hoja button:visible, #solapas button:visible').evaluateAll((bs) => bs.filter((b) => b.offsetHeight < 43 || (b.offsetWidth < 43 && !b.matches('.cita'))).map((b) => b.className + b.textContent));
-    assert.deepEqual(chicos, [], `${n} ${o}: botones chicos para el dedo`);
-    if (fotos) await p.screenshot({ path: `${fotos}/${n}-${o}.png` });
-  }
-  await p.setViewportSize({ width: 1180, height: 820 });
-};
-
-await p.goto(URL_APP);
 await foto('vacio');
 
 // Ajustes
@@ -145,7 +106,6 @@ await foto('hoy');
 await p.locator('#hoja').evaluate((e) => { e.scrollTop = 0; });
 
 // Una copia, borrar todo, recuperarla: tiene que quedar igual
-const leer = () => p.evaluate(() => localStorage.getItem('sami.datos'));
 await seccion('Ajustes');
 [baja] = await Promise.all([p.waitForEvent('download'), boton('Guardar una copia').tap()]);
 await p.getByText('Última copia').waitFor();
@@ -239,74 +199,11 @@ await caja.getByText('Empezá por').waitFor();
 await p.getByText('jueves 12 de marzo').waitFor();
 assert.equal(JSON.parse(await leer()).tareas.find((t) => t.id === 't1').fecha, '2026-03-12');
 
-// Un proyecto: el próximo paso sale solo, y borrarlo no borra sus tareas
-await seccion('Proyectos');
-await p.getByText('Todavía no hay proyectos').waitFor();
-await boton('Agregar proyecto').tap();
-await guardarFicha();
-assert.equal(await p.locator('dialog .error').textContent(), 'Escribí el nombre.');
-await p.locator('dialog [name=titulo]').fill('Huerta');
-await p.locator('dialog [name=enlace]').fill('javascript:alert(1)');
-await guardarFicha();
-assert.equal(await p.locator('dialog .error').textContent(), 'La dirección tiene que empezar con https://');
-await p.locator('dialog [name=enlace]').fill('https://drive.google.com/drive/huerta');
-await guardarFicha();
-assert.equal(await p.getByRole('link', { name: 'Abrir carpeta en Drive' }).getAttribute('href'), 'https://drive.google.com/drive/huerta');
-for (const t of ['Comprar semillas', 'Preparar la tierra', 'Averiguar por el riego']) { await p.getByLabel('Tarea nueva en Huerta').fill(t); await p.keyboard.press('Enter'); }
-for (const [t, f] of [['Comprar semillas', '2026-03-20'], ['Preparar la tierra', '2026-03-12']]) {
-  await p.locator('.texto', { hasText: t }).tap();
-  await p.getByLabel('Para cuándo (si querés)').fill(f);
-  assert.equal(await p.locator('dialog [name=proyecto] option:checked').textContent(), 'Huerta');
-  await guardarFicha();
-}
-await p.locator('.principal', { hasText: 'Preparar la tierra' }).waitFor();
-for (const [t, forma] of [['Feria', 'dia'], ['Primera cosecha', 'mes'], ['Vender', 'nada']]) {
-  await boton('Agregar fecha clave').tap();
-  await p.locator('dialog [name=titulo]').fill(t);
-  await p.locator('dialog [name=forma]').selectOption(forma);
-  if (forma === 'mes') { await p.locator('dialog [name=mes]').selectOption('05'); await p.locator('dialog [name=anio]').selectOption('2027'); }
-  assert.equal(await p.locator('dialog [name=dia]').isVisible(), forma === 'dia');
-  await guardarFicha();
-}
-assert.deepEqual(await p.locator('.dos small').allTextContents(), ['12 de marzo', 'Mayo de 2027, sin día', 'Sin fecha']);
-await p.getByLabel('Para recordar').fill('Regar a la mañana.\nPedir ayuda.');
-await foto('proyecto');
-await seccion('Hoy');
-await p.locator('.principal', { hasText: 'Devolver el libro' }).waitFor();
-await p.locator('.fila', { hasText: 'Preparar la tierra' }).getByText('Huerta').waitFor();
-await p.locator('.con-algo[aria-current]').waitFor();
-await foto('hoy-proyecto');
-await p.locator('.fila', { hasText: 'Feria' }).getByRole('button').tap();
-await p.getByRole('checkbox', { name: 'Hecha: Preparar la tierra' }).tap();
-await p.locator('.principal', { hasText: 'Comprar semillas' }).waitFor();
-assert.equal(await p.getByLabel('Para recordar').inputValue(), 'Regar a la mañana.\nPedir ayuda.');
-await seccion('Proyectos');
-await p.getByText('2 tareas pendientes').waitFor();
-await boton('Agregar proyecto').tap();
-await p.locator('dialog [name=titulo]').fill('Biblioteca de la casa con un nombre bastante largo');
-await p.locator('dialog [name=estado]').selectOption('pausa');
-await guardarFicha();
-await seccion('Proyectos');
-await p.getByText('1 activo').waitFor();
-await foto('proyectos');
-await boton('Tenue').tap(); await foto('proyectos-tenue'); await boton('Más luz').tap();
-await seccion('Semana'); await p.locator('.todo-el-dia', { hasText: 'Huerta: Feria' }).waitFor(); await seccion('Proyectos');
-await boton('Abrir Huerta').tap();
-const conHuerta = await leer();
-await boton('Cambiar', { exact: true }).tap();
-await boton('Borrar', { exact: true }).tap();
-await seccion('Áreas');
-await p.locator('.texto', { hasText: 'Averiguar por el riego' }).waitFor();
-await boton('Deshacer').tap();
-assert.equal(await leer(), conHuerta);
-
 // Datos ilegibles: se avisa y se apartan
 await p.evaluate(() => localStorage.setItem('sami.datos', '{roto'));
 await p.reload();
 await p.getByText('No se borró').waitFor();
 assert.equal(await p.evaluate(() => localStorage.getItem('sami.datos.ilegibles')), '{roto');
 
-assert.deepEqual(fallas, []);
+await cerrar();
 console.log('Pantalla: todo bien');
-await nav.close();
-srv.close();

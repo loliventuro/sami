@@ -58,6 +58,10 @@ test('lo que quedó no repite lo que ya está en mañana', () => {
   const q = R.quedo(d, HOY);
   assert.deepEqual([q.prioridades, q.tareas.map((t) => t.id)], [[{ i: 0, texto: 'Uno' }], ['hoy']]);
 });
+test('la víspera de las vacaciones, lo que quedó se compara con el día de la vuelta', () => {
+  const d = con({ vacaciones: [{ id: 'v', desde: MANANA, hasta: '2026-03-15' }], dias: conPrioridades({ [HOY]: ['Uno', 'Dos'], [MANANA]: ['Uno'], '2026-03-16': ['Dos'] }) });
+  assert.deepEqual(R.quedo(d, HOY).prioridades, [{ i: 0, texto: 'Uno' }]);
+});
 test('las reuniones se cuentan en una frase', () => {
   const dos = [reunion('10:00', 60), reunion('15:00', 30)], decir = (rs, ahora) => frase(R.panorama(rs, ahora), ahora);
   assert.equal(decir([], 540), 'No tenés reuniones hoy.');

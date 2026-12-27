@@ -97,6 +97,7 @@ aside { display: grid; gap: 16px; }
 .mes button { position: relative; min-height: 44px; display: grid; place-items: center; font-weight: 550; }
 .mes i { font-style: normal; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; font-variant-numeric: tabular-nums; }
 .mes .afuera { color: var(--gris); opacity: .75; font-weight: 450; }
+.mes .libre i { background: color-mix(in srgb, var(--a3) calc(75% * var(--llena)), var(--papel)); }
 .mes .es-hoy i { background: var(--suave); } .mes [aria-current] i { background: var(--pastel); font-weight: 700; }
 .mes .con-algo::after { content: ''; position: absolute; bottom: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--acento); }
 
@@ -177,6 +178,10 @@ summary { min-height: 44px; display: flex; align-items: center; font-weight: 550
 .lista.guia { display: flex; flex-wrap: wrap; gap: 0 24px; } .lista.guia .fila { border: 0; }
 .etiqueta { color: var(--tinta); background: color-mix(in srgb, var(--c) calc(60% * var(--llena)), var(--papel)); border-radius: 8px; padding: 5px 10px; font-weight: 550; }
 .invitacion { display: grid; justify-items: center; text-align: center; padding: 48px 24px; font-size: 17px; color: var(--gris); } .invitacion p { max-width: 42ch; }
+
+/* Vacaciones */
+.cabezas .libre, .dia.libre { background: color-mix(in srgb, var(--a3) calc(38% * var(--llena)), transparent); }
+.saludo .espera, .saludo .volver { margin-top: 16px; }
 
 /* Proyectos */
 a.suave { color: inherit; text-decoration: none; }

@@ -1,7 +1,7 @@
 // Lo que Sami dice arriba de todo en Hoy. Sólo escribe lo que reglas.js deriva.
 import { html, tilde } from '../html.js';
-import { aHora, aMinutos, cuanFalta, duracion } from '../fechas.js';
-import { conProyecto, momento, panorama, pasando, porDonde, quedo, reunionesDe } from '../reglas.js';
+import { aHora, aMinutos, cuanFalta, diaEscrito, duracion, sumar } from '../fechas.js';
+import { conProyecto, momento, panorama, pasando, porDonde, quedo, reunionesDe, siguiente } from '../reglas.js';
 import { verDia } from '../datos.js';
 
 const FILAS = 3;
@@ -32,9 +32,9 @@ function empezar(datos, ui, que) {
 }
 
 function cierre(datos, ui) {
-  const { prioridades, tareas } = quedo(datos, ui.hoy);
+  const { prioridades, tareas } = quedo(datos, ui.hoy), dia = siguiente(datos, ui.hoy);
   if (!prioridades.length && !tareas.length) return html`<h2>Cierre del día</h2><p class="vacio">No quedó nada pendiente de hoy.</p>`;
-  return html`<div class="cabeza"><h2>Quedó sin hacer</h2><button type="button" class="suave" data-accion="pasarAManana">Pasar a mañana</button></div>
+  return html`<div class="cabeza"><h2>Quedó sin hacer</h2><button type="button" class="suave" data-accion="pasarAManana">Pasar ${dia === sumar(ui.hoy, 1) ? 'a mañana' : `al ${diaEscrito(dia, ui.hoy)}`}</button></div>
     <ul class="lista">${prioridades.map((p) => html`<li class="fila">${tilde(false, `Hecha: ${p.texto}`, html`data-accion="prioridad" data-i="${p.i}"`)}<span class="texto">${p.texto}</span></li>`)}${tareas.map((t) => html`<li class="fila">${tilde(false, `Hecha: ${t.texto}`, html`data-accion="tarea" data-id="${t.id}"`)}<button type="button" class="texto" data-accion="ficha" data-ficha="tarea" data-id="${t.id}"><span>${t.texto}</span><small>${conProyecto(datos, t)}</small></button></li>`)}</ul>`;
 }
 

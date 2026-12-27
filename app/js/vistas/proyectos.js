@@ -7,7 +7,7 @@ export const NOMBRE_ESTADO = { preparacion: 'En preparación', marcha: 'En march
 const quieto = (p) => p.estado === 'pausa' || p.estado === 'terminado';
 const mayuscula = (s) => s[0].toUpperCase() + s.slice(1);
 
-function cuando(f, hoy) {
+export function cuando(f, hoy) {
   if (!f) return 'Sin fecha';
   const n = distancia(hoy, f);
   return n < 0 ? vence(n) : n === 0 ? 'Hoy' : n === 1 ? 'Mañana' : mayuscula(diaEscrito(f, hoy));

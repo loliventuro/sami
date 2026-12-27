@@ -12,12 +12,14 @@ Desde las 18, en lugar de Empezá por aparece **Quedó sin hacer**, con las prio
 
 Si una tarea es para un día, tocala y completá **Para cuándo**. Ese día aparece en Hoy y también la ves en Semana. **Sin fecha** se la saca. En Áreas van primero las que tienen fecha, y las que se pasaron quedan en otro color.
 
+**Vacaciones.** En Ajustes tocá **Agregar vacaciones** y elegí el primer y el último día. Mientras duran, Hoy te dice hasta cuándo estás de vacaciones y qué te espera en la primera semana de vuelta. Siguen a la vista tus avisos, las tareas del área Personal que no son de un proyecto, las fechas clave del día y las reuniones, si tenés. **Ver el día completo** te muestra el día de siempre y **Volver al descanso** lo guarda otra vez. El último día antes de irte, el botón del cierre pasa lo pendiente al día que volvés. Las tareas con fecha dentro de las vacaciones no se mueven: a la vuelta aparecen como vencidas.
+
 **Rutinas.** Los pasos de la mañana, de cada reunión y del fin de jornada. Escribí encima para cambiarlos. Mañana y fin de jornada arrancan sin marcar cada día.
 
 **Notas.** Para la nota de una reunión, tocá la reunión en Hoy y elegí **Tomar notas**. Los próximos pasos se pueden pasar a tareas.
 
 **Tenue.** Está en la barra, arriba de Ajustes. Oscurece toda la pantalla con un toque; Más luz la vuelve a como estaba.
 
-**Ajustes.** Tu nombre, el color, el acabado (Liso o Vidrio), los nombres de las áreas y cuántas horas querés cargar por día.
+**Ajustes.** Tu nombre, el color, el acabado (Liso o Vidrio), los nombres de las áreas, cuántas horas querés cargar por día y tus vacaciones.
 
 Todo se guarda solo mientras escribís. Si borrás algo sin querer, tocá **Deshacer** en el mensaje de abajo.

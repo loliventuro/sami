@@ -6,6 +6,8 @@ Qué cambió en cada versión, contado para quien usa Sami.
 
 - Sección nueva: Proyectos. De cada uno ves en qué está, el próximo paso, las fechas clave y lo que querés recordar. Un botón abre su carpeta, por ejemplo en Drive.
 - El próximo paso sale solo: es la tarea del proyecto con la fecha más cercana. También aparece en Hoy cuando le toca.
+- Vacaciones: cargalas en Ajustes y esos días Hoy no te reclama trabajo ni proyectos. Te muestra qué te espera al volver, y siguen a la vista tus avisos, tus tareas personales y las reuniones que tengas.
+- La noche antes de irte, lo que quedó sin hacer pasa al día que volvés.
 
 ## 0.5.0
 

@@ -12,7 +12,7 @@ new files in `vistas/` draw them; `app.js` stays the only place that changes dat
 
 **Spec:** `specs/003-proyectos-y-vacaciones.md`
 
-**Status:** awaiting the owner's approval. No code before it.
+**Status:** approved by the owner on 2026-12-27. Tasks 1 to 4 are built; the gate is open.
 
 ## Global Constraints
 

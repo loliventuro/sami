@@ -1,9 +1,10 @@
 import { html, icono, tilde } from '../html.js';
 import { anillo } from '../dibujos.js';
 import { DIAS, aHora, aMinutos, cuanFalta, diaSemana, distancia, duracion, mes, mesEntero, numero, sumar } from '../fechas.js';
-import { avisosPara, cae, clavesDe, conProyecto, horasDe, partir, porArea, reunionesDe, sumaMin, tareasDe } from '../reglas.js';
+import { avisosPara, cae, clavesDe, conProyecto, enVacaciones, espera, horasDe, partir, porArea, reunionesDe, sumaMin, tareasDe } from '../reglas.js';
 import { verDia } from '../datos.js';
-import { resumen } from './resumen.js';
+import { resumen, vence } from './resumen.js';
+import { descanso } from './descanso.js';
 
 function saludo(datos, ui) {
   const n = datos.ajustes.nombre.trim();
@@ -23,8 +24,8 @@ function almanaque(datos, ui) {
       <h2>${mes(base)} ${base.slice(0, 4)}</h2>
       <button type="button" class="redondo" data-accion="moverMes" data-meses="1" aria-label="Mes siguiente">${icono('adelante')}</button></div>
     <div class="mes">${DIAS.map((d) => html`<span aria-hidden="true">${d.slice(0, 2)}</span>`)}${mesEntero(base).map((f) => html`<button type="button"
-      class="${f.slice(0, 7) === base.slice(0, 7) ? '' : 'afuera'} ${f === ui.hoy ? 'es-hoy' : ''} ${conAlgo(f) ? 'con-algo' : ''}" data-accion="elegirDia" data-fecha="${f}"
-      aria-label="${numero(f)} de ${mes(f)}" ${f === ui.fecha && html`aria-current="date"`}><i>${numero(f)}</i></button>`)}</div></section>`;
+      class="${f.slice(0, 7) === base.slice(0, 7) ? '' : 'afuera'} ${f === ui.hoy ? 'es-hoy' : ''} ${conAlgo(f) ? 'con-algo' : ''} ${enVacaciones(datos, f) ? 'libre' : ''}" data-accion="elegirDia" data-fecha="${f}"
+      aria-label="${numero(f)} de ${mes(f)}${enVacaciones(datos, f) ? ', vacaciones' : ''}" ${f === ui.fecha && html`aria-current="date"`}><i>${numero(f)}</i></button>`)}</div></section>`;
 }
 
 function agenda(datos, ui, reuniones, { terminadas, enCurso, siguen }) {
@@ -41,8 +42,8 @@ const avisoHoy = (a) => html`<li class="fila">
   <button type="button" class="texto" data-accion="ficha" data-ficha="aviso" data-id="${a.id}"><span class="${a.hecho ? 'hecha' : ''}">${a.titulo}</span>
     <small class="${a.faltan < 0 ? 'vencido' : ''}">${a.faltan === 0 ? `Hoy, ${a.hora}` : cuanFalta(a.faltan)}</small></button><span class="tipo">${icono(a.tipo)}</span></li>`;
 
-const tareaHoy = (datos, t) => html`<li class="fila">${tilde(t.hecha, `Hecha: ${t.texto}`, html`data-accion="tarea" data-id="${t.id}"`)}
-  <button type="button" class="texto ${t.hecha ? 'hecha' : ''}" data-accion="ficha" data-ficha="tarea" data-id="${t.id}"><span>${t.texto}</span><small>${conProyecto(datos, t)}</small></button></li>`;
+const tareaHoy = (datos, t, dato) => html`<li class="fila">${tilde(t.hecha, `Hecha: ${t.texto}`, html`data-accion="tarea" data-id="${t.id}"`)}
+  <button type="button" class="texto ${t.hecha ? 'hecha' : ''}" data-accion="ficha" data-ficha="tarea" data-id="${t.id}"><span>${t.texto}</span><small>${conProyecto(datos, t, dato)}</small></button></li>`;
 
 const claveHoy = (f) => html`<li class="fila"><button type="button" class="texto" data-accion="abrirProyecto" data-id="${f.proyecto.id}"><span>${f.texto}</span><small>${f.proyecto.nombre}</small></button><span class="tipo">${icono('proyectos')}</span></li>`;
 
@@ -62,13 +63,24 @@ export function hoy(datos, ui) {
   const tareas = tareasDe(datos, f), claves = clavesDe(datos, f);
   const copia = datos.ajustes.ultimaCopia;
   const faltaCopia = f === ui.hoy && (copia ? distancia(copia, ui.hoy) >= 14 : datos.horas.length + datos.notas.length + datos.tareas.length + datos.avisos.length >= 15);
-  return html`<div class="tablero"><div class="centro">
-    <header class="saludo"><div>
+  const libre = enVacaciones(datos, f), quieto = libre && ui.completo !== f;
+  const cabeza = (dice) => html`<header class="saludo"><div>
         <div class="pasar"><button type="button" class="redondo" data-accion="moverDia" data-dias="-1" aria-label="Día anterior">${icono('atras')}</button>
           <span class="fecha">${DIAS[diaSemana(f)]} ${numero(f)} de ${mes(f)}</span>
           <button type="button" class="redondo" data-accion="moverDia" data-dias="1" aria-label="Día siguiente">${icono('adelante')}</button>
           ${f !== ui.hoy && html`<button type="button" class="suave" data-accion="irHoy">Volver a hoy</button>`}</div>
-        <h1>${saludo(datos, ui)}</h1>${f === ui.hoy ? resumen(datos, ui) : html`<p>Estás mirando otro día. Lo que cargues queda en ese día.</p>`}</div></header>
+        <h1>${saludo(datos, ui)}</h1>${dice}</div></header>`;
+  if (quieto) {
+    const propias = datos.tareas.filter((t) => !espera(t) && (t.fecha === f || (f === ui.hoy && !t.hecha && t.fecha && t.fecha < f))).sort((a, b) => a.hecha - b.hecha || a.fecha.localeCompare(b.fecha));
+    return html`<div class="tablero"><div class="centro">${cabeza(descanso(datos, ui))}
+      <section class="tarjeta">${propias.length > 0 && html`<h2>Tareas personales</h2><ul class="lista">${propias.map((t) => tareaHoy(datos, t, t.fecha < f && vence(distancia(f, t.fecha))))}</ul>`}
+        ${claves.length > 0 && html`<h2>Fechas clave</h2><ul class="lista">${claves.map(claveHoy)}</ul>`}
+        <h2>Avisos</h2>${avisos.length ? html`<ul class="lista">${avisos.map(avisoHoy)}</ul>` : html`<p class="vacio">Nada para hoy ni para los próximos días.</p>`}</section>
+    </div><aside>${almanaque(datos, ui)}${reuniones.length > 0 && agenda(datos, ui, reuniones, partes)}</aside></div>`;
+  }
+  return html`<div class="tablero"><div class="centro">
+    ${cabeza(html`${f === ui.hoy ? resumen(datos, ui) : html`<p>Estás mirando otro día. Lo que cargues queda en ese día.</p>`}
+      ${libre && html`<button type="button" class="suave volver" data-accion="completo">Volver al descanso</button>`}`)}
     ${faltaCopia && html`<p class="recado">${copia ? 'Pasaron más de dos semanas desde tu última copia.' : 'Todavía no guardaste ninguna copia de tus datos.'}
       <button type="button" class="suave" data-accion="exportar">Guardar una copia</button></p>`}
     <ul class="datos">
