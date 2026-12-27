@@ -38,6 +38,9 @@ repository is public.
   chat's spec must settle product principles 1 and 3 in `AGENTS.md` and the
   policy in `app/index.html`, which today forbid it. References: four reels of
   life dashboards (habits, money, goals, trips), none of those requested yet.
+- **In progress (2026-12-27):** projects and vacations, `specs/003`. The owner chose
+  follow-up with the documents outside Sami, and approved the sketches. The plan
+  awaits their yes; no code yet.
 - **Assumed, never decided by the owner:** data only on the iPad, a public
   repository, GitHub Pages. Another address means moving the data with a copy.
 
