@@ -10,6 +10,7 @@ const deUTC = (d) => d.toISOString().slice(0, 10);
 
 export const esFecha = (f) =>
   typeof f === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(f) && !Number.isNaN(+aUTC(f)) && deUTC(aUTC(f)) === f;
+export const esMes = (m) => typeof m === 'string' && m.length === 7 && esFecha(`${m}-01`);
 export const esHora = (h) => typeof h === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(h);
 
 export const hoy = (d = new Date()) => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
@@ -37,6 +38,9 @@ export function moverMes(f, cuantos) {
 export const numero = (f) => Number(f.slice(8));
 export const mes = (f) => MESES[Number(f.slice(5, 7)) - 1];
 export const corta = (f) => `${numero(f)} de ${mes(f)}`;
+
+/** 'lunes 9', o 'lunes 9 de marzo' si no es del mismo mes que la fecha desde la que se mira. */
+export const diaEscrito = (f, ref) => `${DIAS[diaSemana(f)]} ${f.slice(0, 7) === ref.slice(0, 7) ? numero(f) : corta(f)}`;
 
 export const aMinutos = (h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3));
 export const aHora = (m) => `${dos(Math.floor(m / 60))}:${dos(m % 60)}`;

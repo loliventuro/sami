@@ -124,3 +124,32 @@ export function quedo(datos, hoy) {
   const manana = verDia(datos, sumar(hoy, 1)).prioridades.map((p) => p.texto.trim());
   return { prioridades: sinHacer(datos, hoy).filter((p) => !manana.includes(p.texto)).map(({ i, texto }) => ({ i, texto })), tareas: tareasDe(datos, hoy).filter((t) => !t.hecha) };
 }
+
+// ---------------------------------------------------------------- proyectos y vacaciones
+const PERSONAL = 'a4', FILA_SIN_FECHA = '9999-99-99';
+const porFecha = (a, b) => (a.fecha ?? FILA_SIN_FECHA).localeCompare(b.fecha ?? FILA_SIN_FECHA);
+
+/** Lo que falta de un proyecto, lo más cercano primero. El primero es el próximo paso. */
+export const pendientesDe = (datos, id) => datos.tareas.filter((t) => t.proyecto === id && !t.hecha).sort(porFecha);
+
+/** La fecha clave más cercana que no pasó. Un mes cuenta hasta que termina, y va después de sus días. */
+export function fechaCercana({ fechas }, hoy) {
+  const orden = (f) => (f.cuando === null ? FILA_SIN_FECHA : f.cuando.length === 7 ? `${f.cuando}-99` : f.cuando);
+  return fechas.filter((f) => orden(f) >= hoy).sort((a, b) => orden(a).localeCompare(orden(b)))[0] ?? null;
+}
+/** Las fechas clave con día exacto que caen en esta fecha. */
+export const clavesDe = (datos, f) => datos.proyectos.flatMap((p) => p.fechas.filter((x) => x.cuando === f).map((x) => ({ ...x, proyecto: p })));
+
+export const enVacaciones = (datos, f) => datos.vacaciones.find((v) => v.desde <= f && f <= v.hasta) ?? null;
+/** El primer día que no es de vacaciones, desde esta fecha. */
+export function vuelta(datos, f) {
+  for (let v; (v = enVacaciones(datos, f));) f = sumar(v.hasta, 1);
+  return f;
+}
+/** En vacaciones espera todo, menos lo personal que no es de un proyecto. */
+export const espera = (t) => Boolean(t.proyecto) || t.area !== PERSONAL;
+/** Lo que espera a la vuelta: lo vencido y lo de los primeros siete días. */
+export function alVolver(datos, f) {
+  const tope = sumar(vuelta(datos, f), 6);
+  return datos.tareas.filter((t) => !t.hecha && espera(t) && t.fecha && t.fecha <= tope).sort(porFecha);
+}

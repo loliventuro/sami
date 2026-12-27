@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CLAVE, CLAVE_ROTA, abrir, guardar, hacerCopia, inicial, leerCopia, normalizar } from '../app/js/datos.js';
+import { CLAVE, CLAVE_ROTA, abrir, esEnlace, guardar, hacerCopia, inicial, leerCopia, normalizar } from '../app/js/datos.js';
 import { html } from '../app/js/html.js';
 import { conVersion, leerSW } from '../herramientas/version.mjs';
 
@@ -13,7 +13,9 @@ function lleno() {
   d.semanas['2025-12-29'] = { foco: 'Descansar' };
   d.reuniones.push({ id: 'r', titulo: 'Equipo', fecha: '2026-01-01', hora: '10:00', dur: 30, area: 'a2' });
   d.horas.push({ id: 'h', fecha: '2026-01-01', min: 90, area: 'a1', detalle: 'x', pasada: true });
-  d.tareas.push({ id: 't', texto: 'Llamar', area: 'a3', hecha: true, fecha: '2026-01-02' });
+  d.tareas.push({ id: 't', texto: 'Llamar', area: 'a3', hecha: true, fecha: '2026-01-02', proyecto: 'y' });
+  d.proyectos.push({ id: 'y', nombre: 'Huerta', estado: 'marcha', area: 'a3', enlace: 'https://drive.google.com/x', recordar: 'a\nb', fechas: [{ id: 'f', texto: 'Feria', cuando: '2026-03' }, { id: 'g', texto: 'Cosecha', cuando: null }] });
+  d.vacaciones.push({ id: 'z', desde: '2026-03-02', hasta: '2026-03-08' });
   d.notas.push({ id: 'n', reunion: 'r', titulo: 'Equipo', fecha: '2026-01-01', cuerpo: 'a\nb', rutina: ['r1'], pasos: [{ id: 'p', texto: 'Llamar', tarea: 't' }] });
   d.avisos.push({ id: 'v', tipo: 'vacuna', titulo: 'Perra', fecha: '2026-02-01', hora: '08:30', repite: 'semanal', dias: [1], antes: 3, hechos: ['2026-02-01'], pasado: 'f' });
   d.rutinas.reunion = [];
@@ -46,6 +48,25 @@ test('datos incompletos o raros quedan utilizables', () => {
 test('una tarea sin fecha, o con una que no existe, queda sin fecha', () => {
   const d = normalizar({ tareas: [{ texto: 'a' }, { texto: 'b', fecha: '2026-02-31' }, { texto: 'c', fecha: '2026-02-28' }] });
   assert.deepEqual(d.tareas.map((t) => t.fecha), [null, null, '2026-02-28']);
+});
+test('lo guardado antes de los proyectos abre entero', () => {
+  const d = normalizar({ version: 1, tareas: [{ id: 't', texto: 'a' }] });
+  assert.deepEqual([d.proyectos, d.vacaciones, d.tareas[0].proyecto], [[], [], null]);
+});
+test('un proyecto con partes raras conserva lo que se entiende', () => {
+  const d = normalizar({
+    proyectos: [{ id: 'p', nombre: 'Huerta', estado: 'x', enlace: 'javascript:alert(1)',
+      fechas: [{ texto: 'a', cuando: '2026-03' }, { texto: 'b', cuando: '2026-13' }, { texto: 'c', cuando: '2026-03-10' }] }, { id: 'q' }],
+    tareas: [{ texto: 'a', proyecto: 'p' }, { texto: 'b', proyecto: 'nadie' }],
+    vacaciones: [{ desde: '2026-03-10', hasta: '2026-03-02' }, { desde: '2026-03-02', hasta: '2026-03-02' }],
+  });
+  assert.deepEqual([d.proyectos[0].estado, d.proyectos[0].enlace, d.proyectos[1].nombre], ['preparacion', '', 'Proyecto']);
+  assert.deepEqual(d.proyectos[0].fechas.map((f) => f.cuando), ['2026-03', null, '2026-03-10']);
+  assert.deepEqual(d.tareas.map((t) => t.proyecto), ['p', null]);
+  assert.equal(d.vacaciones.length, 1);
+});
+test('sólo una dirección https sirve como enlace', () => {
+  assert.deepEqual(['https://drive.google.com/a', 'http://a.com', 'https://', 'drive.google.com/a', ' javascript:alert(1)', null].map(esEnlace), [true, false, false, false, false, false]);
 });
 test('lo escrito nunca se vuelve código', () => {
   assert.equal(String(html`<p title="${'"x'}">${'<img onerror=1>'}</p>`), '<p title="&quot;x">&lt;img onerror=1&gt;</p>');

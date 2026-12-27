@@ -1,6 +1,6 @@
 // Guarda la app en el iPad para que abra sin internet. Las dos constantes las
 // escribe `npm run version`.
-const VERSION = '214f770337';
+const VERSION = 'ec9e267e5f';
 const ARCHIVOS = ['./', 'estilos.css', 'fuentes/figtree.woff2', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png', 'index.html', 'js/app.js', 'js/calendario.js', 'js/datos.js', 'js/dibujos.js', 'js/fechas.js', 'js/fichas.js', 'js/html.js', 'js/reglas.js', 'js/vistas/ajustes.js', 'js/vistas/areas.js', 'js/vistas/avisos.js', 'js/vistas/hoy.js', 'js/vistas/notas.js', 'js/vistas/resumen.js', 'js/vistas/rutinas.js', 'js/vistas/semana.js', 'manifest.webmanifest'];
 const CAJA = `sami-${VERSION}`;
 

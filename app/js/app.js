@@ -234,12 +234,12 @@ const formularios = {
   pasoATarea(v, d) {
     cambiar(() => {
       const p = de('notas', d.id).pasos.find((x) => x.id === d.paso), id = nuevoId();
-      datos.tareas.push({ id, texto: p.texto, area: v.area, hecha: false, fecha: v.fecha || null });
+      datos.tareas.push({ id, texto: p.texto, area: v.area, hecha: false, fecha: v.fecha || null, proyecto: null });
       p.tarea = id;
     });
   },
   copia() { ui.nota = null; cambiar(() => { datos = copiaLeida; }, { borrado: 'Copia recuperada.' }); },
-  tareaNueva: (v, d) => renglon(v, (texto) => datos.tareas.push({ id: nuevoId(), texto, area: d.area, hecha: false, fecha: null })),
+  tareaNueva: (v, d) => renglon(v, (texto) => datos.tareas.push({ id: nuevoId(), texto, area: d.area, hecha: false, fecha: null, proyecto: null })),
   pasoNuevo: (v, d) => renglon(v, (texto) => datos.rutinas[d.cual].push({ id: nuevoId(), texto })),
   proximoNuevo: (v, d) => renglon(v, (texto) => de('notas', d.id).pasos.push({ id: nuevoId(), texto, tarea: null })),
 };

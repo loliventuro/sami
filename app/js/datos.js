@@ -1,5 +1,5 @@
 // Única puerta a lo que se guarda. Nada fuera de este archivo toca el almacén.
-import { esFecha, esHora } from './fechas.js';
+import { esFecha, esHora, esMes } from './fechas.js';
 
 export const CLAVE = 'sami.datos';
 export const CLAVE_ROTA = 'sami.datos.ilegibles';
@@ -7,6 +7,8 @@ export const TAPAS = ['lila', 'perla', 'salvia', 'cielo', 'durazno'];
 export const ACABADOS = ['vidrio', 'liso'];
 export const MOMENTOS = ['manana', 'reunion', 'fin'];
 export const TIPOS_AVISO = ['cumple', 'vacuna', 'ejercicio', 'otro'];
+
+export const ESTADOS = ['preparacion', 'marcha', 'pausa', 'terminado'];
 
 export const nuevoId = () =>
   Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -25,6 +27,8 @@ export function inicial() {
     tareas: [],
     notas: [],
     avisos: [],
+    proyectos: [],
+    vacaciones: [],
     rutinas: {
       manana: [paso('m1', 'Mirar las reuniones de hoy'), paso('m2', 'Elegir las tres prioridades'), paso('m3', 'Revisar los avisos')],
       reunion: [paso('r1', 'Tener claro para qué es'), paso('r2', 'Anotar lo que se decide'), paso('r3', 'Cerrar con próximos pasos')],
@@ -39,6 +43,9 @@ const txt = (x) => (typeof x === 'string' ? x : '');
 const ent = (x, min, max, def) => (Number.isInteger(x) && x >= min && x <= max ? x : def);
 const id = (x) => (typeof x === 'string' && x ? x : nuevoId());
 const ids = (x) => lista(x).filter((i) => typeof i === 'string');
+
+/** Sólo una dirección https se puede tocar como enlace: otra cosa podría ejecutar código. */
+export const esEnlace = (x) => typeof x === 'string' && x.startsWith('https://') && URL.canParse(x);
 
 /** Deja cualquier contenido con la forma que la app espera, sin tirar lo que se entiende. */
 export function normalizar(crudo) {
@@ -63,6 +70,12 @@ export function normalizar(crudo) {
   const semanas = {};
   for (const [f, s] of Object.entries(obj(c.semanas))) if (esFecha(f)) semanas[f] = { foco: txt(obj(s).foco) };
 
+  const proyectos = lista(c.proyectos).map(obj).map((p) => ({
+    id: id(p.id), nombre: txt(p.nombre).trim() || 'Proyecto', estado: ESTADOS.includes(p.estado) ? p.estado : 'preparacion', area: area(p.area),
+    enlace: esEnlace(p.enlace) ? p.enlace : '', recordar: txt(p.recordar),
+    fechas: lista(p.fechas).map(obj).filter((f) => txt(f.texto)).map((f) => ({ id: id(f.id), texto: f.texto, cuando: esFecha(f.cuando) || esMes(f.cuando) ? f.cuando : null })),
+  }));
+
   return {
     version: 1,
     ajustes: {
@@ -82,7 +95,10 @@ export function normalizar(crudo) {
     })),
     tareas: lista(c.tareas).map(obj).filter((t) => txt(t.texto)).map((t) => ({
       id: id(t.id), texto: t.texto, area: area(t.area), hecha: t.hecha === true, fecha: esFecha(t.fecha) ? t.fecha : null,
+      proyecto: proyectos.some((p) => p.id === t.proyecto) ? t.proyecto : null,
     })),
+    proyectos,
+    vacaciones: lista(c.vacaciones).map(obj).filter((v) => esFecha(v.desde) && esFecha(v.hasta) && v.desde <= v.hasta).map((v) => ({ id: id(v.id), desde: v.desde, hasta: v.hasta })),
     notas: lista(c.notas).map(obj).map((n) => ({
       id: id(n.id), reunion: txt(n.reunion) || null, titulo: txt(n.titulo), fecha: esFecha(n.fecha) ? n.fecha : '2026-01-01',
       cuerpo: txt(n.cuerpo), rutina: ids(n.rutina),
